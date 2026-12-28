@@ -27,10 +27,10 @@ On the machine this was written on it prints:
 Ready to shoot.
 ```
 
-**The package is not on npm yet.** Until it is, `npx cineshot` does not work. Clone the repository and use the workspace script, which takes the same arguments:
+`npx cineshot` fetches the package from npm; `npm install -g cineshot` keeps it. To run it from a clone of the repository, use the workspace script, which takes the same arguments:
 
 ```sh
-git clone <the repository> cineshot && cd cineshot
+git clone https://github.com/BearerOP/cineshot && cd cineshot
 pnpm install
 pnpm cineshot doctor
 pnpm cineshot https://example.com --stills

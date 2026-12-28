@@ -1,6 +1,6 @@
 {
   "name": "cineshot",
-  "version": "0.1.1",
+  "version": "0.1.0",
   "description": "Cinematic films of live UI: point it at a URL and choose from several takes. A low oblique camera, shallow focus, hard cuts.",
   "type": "module",
   "license": "MIT",

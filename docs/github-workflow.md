@@ -2,10 +2,9 @@
 
 CineShot has no hosted rendering. If you do not want to film on your own machine, film on a GitHub Actions runner in your own account. The repository has a workflow file for that: `templates/cineshot.yml`.
 
-**Read this first.** Two things are not true yet:
+**Read this first.** One thing is not proven yet:
 
 - **The template itself has never run on GitHub.** Its script was run on a Mac against a local page and against a stand-in for `npx`; the file passes `actionlint`. The project's own smoke workflow, which has the same font, browser and flag steps, does run on `ubuntu-latest` and passes (first run 2026-12-28).
-- **The package is not on npm.** The workflow installs `cineshot@latest` from npm, so it fails at its first step until the package is published.
 
 ## Why it runs in your account
 

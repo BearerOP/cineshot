@@ -14,7 +14,7 @@ It runs on your own machine, or in a workflow in your own GitHub account. There 
 npx cineshot https://your-site.com
 ```
 
-**Not on npm yet.** Until the package is published, run it from a clone. The workspace script takes the same arguments:
+The package is [`cineshot` on npm](https://www.npmjs.com/package/cineshot). To work on it, or to run it from a clone, the workspace script takes the same arguments:
 
 ```sh
 pnpm install
@@ -64,7 +64,7 @@ No screen is recorded. The page performs flat, in headless Chrome, on a clock Ci
 
 ## What it does not do
 
-It does not film pages behind a sign-in or a bot check. It does not follow links from one page to another. It draws no cursor. It records only sound made through the Web Audio API. Pages that move by themselves are filmed as still pictures under a moving camera. Full quality takes about 15 to 19 seconds for each second of film on an Apple M1. The GitHub workflow has never been run on GitHub. [Limits](docs/limits.md) has the full list.
+It does not film pages behind a sign-in or a bot check. It does not follow links from one page to another. It draws no cursor. It records only sound made through the Web Audio API. Pages that move by themselves are filmed as still pictures under a moving camera. Full quality takes about 15 to 19 seconds for each second of film on an Apple M1. The workflow template has not been run on GitHub yet; on a runner, with no GPU, films are far slower. [Limits](docs/limits.md) has the full list.
 
 ## This repository
 

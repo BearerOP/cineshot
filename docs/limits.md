@@ -7,7 +7,6 @@ What CineShot cannot do, what it does badly, and what has not been tested. Read 
 - **One machine.** Everything was run on an Apple M1 (8 cores, 8 GB), macOS, Node 22, Chrome 159. The smoke workflow also passes on a Linux GitHub runner with no GPU, where a draft film is about 30 times slower (116 seconds for each second of film). Windows and Node 20 are untested.
 - **GitHub Actions: never run.** See [GitHub workflow](github-workflow.md).
 - **About 40 public pages as stills**, looked at one by one. Five draft films from public pages. No full-quality film of a public page.
-- **Not on npm yet.** `npx cineshot` works only after the package is published.
 
 ## The two ways a page is filmed
 
