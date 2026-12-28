@@ -369,4 +369,4 @@ Given a plan and not a film, `shoot` films it as `studio`, or as the first take 
 | `x is a film (its scenes have shots, not beats)` | A `takes/<take>.json` was given where a plan was expected. | `cineshot shoot x`. |
 | `--select goes with a URL. A plan file says it itself` | A URL-only flag was given with a plan file. | Set `select`, `hide`, `ui` or `still` in the plan. |
 | `scene 1: filmed as stills (…)` | Not an error: the live page would not perform on the film's clock. | `"still": false` to force it live, if the stills are not what you want. |
-| The film is silent | The page plays no sound through the Web Audio API. | Nothing to fix.. Sound from `<audio>` and `<video>` elements is not recorded. |
+| The film is silent | The page plays no sound through the Web Audio API. | Nothing to fix. Sound from `<audio>` and `<video>` elements is not recorded. |

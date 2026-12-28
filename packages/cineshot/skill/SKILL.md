@@ -13,7 +13,7 @@ The tool is the `cineshot` CLI. Everything renders on the user's machine. Nothin
 npx cineshot doctor        # Node, a browser (Chrome or Playwright's Chromium), ffmpeg
 ```
 
-If `npx cineshot` cannot find the package (it may not be published yet), ask the user where their clone of the cineshot repository is, and run `node <clone>/packages/cineshot/src/cli.mjs` in place of `npx cineshot`. The arguments are the same.
+If `npx cineshot` cannot be used (no network, or the user works from a clone), ask the user where their clone of the cineshot repository is, and run `node <clone>/packages/cineshot/src/cli.mjs` in place of `npx cineshot`. The arguments are the same.
 
 Read these when you reach the step that needs them:
 
@@ -262,7 +262,7 @@ Say these plainly when they bear on the request.
 - **A `text=` target must lie within one text node.**
 - **On a stage of your own, a beat's `on` must exist at its cut**, or the scene fails with `nothing to film at …`.
 - **Content inside an iframe** cannot be targeted. Film the frame's own address.
-- **A machine with no GPU** draws on the CPU, several times slower, and that path is not proven. Check close shots.
+- **A machine with no GPU** draws on the CPU. It works and is far slower: about 116 seconds for each second of a draft on a GitHub runner. Prefer stills there.
 - **It is slow.** Tell the user the expected time before a full-quality shoot.
 
 ## Credits

@@ -8,3 +8,5 @@ cineshot-out
 .vercel
 .env*
 *.tsbuildinfo
+packages/cineshot/.prepacked
+packages/cineshot/LICENSE

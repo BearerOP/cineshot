@@ -4,6 +4,10 @@
   "description": "Cinematic films of live UI: point it at a URL and choose from several takes. A low oblique camera, shallow focus, hard cuts.",
   "type": "module",
   "license": "MIT",
+  "author": "BearerOP (https://github.com/BearerOP)",
+  "homepage": "https://cineshot-eight.vercel.app",
+  "repository": { "type": "git", "url": "git+https://github.com/BearerOP/cineshot.git", "directory": "packages/cineshot" },
+  "bugs": { "url": "https://github.com/BearerOP/cineshot/issues" },
   "bin": { "cineshot": "src/cli.mjs" },
   "main": "./src/index.mjs",
   "exports": {

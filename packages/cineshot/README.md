@@ -9,7 +9,7 @@ npx cineshot https://your-site.com --stills    # contact sheets of every take, i
 npx cineshot https://your-site.com             # draft takes, then a page to choose on
 ```
 
-Needs Node 20 or newer and Google Chrome, or Playwright's Chromium (`npx playwright-core install chromium`). ffmpeg comes with the package. `npx cineshot doctor` checks all three. Run on macOS and on a Linux GitHub runner (far slower there, with no GPU) with Node 22.
+Needs Node 20 or newer and Google Chrome, or Playwright's Chromium (`npx playwright-core install chromium`). ffmpeg comes with the package: an `ffmpeg` on your PATH is used when there is one, otherwise the binary that the `ffmpeg-static` dependency downloads at install time (a GPL-3.0-or-later build, run as a separate program). With pnpm, allow that download with `pnpm approve-builds`. `npx cineshot doctor` checks all three. Run on macOS and on a Linux GitHub runner (far slower there, with no GPU) with Node 22.
 
 ## What you get
 
@@ -74,9 +74,9 @@ Exports: `shoot`, `launch`, `compositing`, `QUALITY`, `FFMPEG`, `direct`, `lengt
 - No cursor is drawn. Only sound made through the Web Audio API is recorded.
 - A page that moves by itself is filmed as still pictures; only the camera moves.
 - Full quality takes about 15 to 19 seconds for each second of film on an Apple M1.
-- On a machine with no GPU the browser draws on the CPU, several times slower. That path is not proven yet.
+- On a machine with no GPU the browser draws on the CPU. It works, and is far slower: on a GitHub runner a draft took about 116 seconds for each second of film, against about 4 on an Apple M1.
 
-The repository has the full documentation in `docs/`: quick start, styles, the plan format, a GitHub Actions workflow, how it works, and limits. The repository also has a Claude Code skill in `packages/cineshot/skill`; copy that folder to `.claude/skills/cineshot` in a project.
+The full documentation is at https://cineshot-eight.vercel.app/docs/ and in the repository, https://github.com/BearerOP/cineshot/tree/main/docs: quick start, styles, the plan format, a GitHub Actions workflow, how it works, and limits. The package also carries a Claude Code skill in its `skill` folder (`node_modules/cineshot/skill` once installed); copy that folder to `.claude/skills/cineshot` in a project.
 
 ## Credits
 
