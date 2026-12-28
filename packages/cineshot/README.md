@@ -76,7 +76,7 @@ Exports: `shoot`, `launch`, `compositing`, `QUALITY`, `FFMPEG`, `direct`, `lengt
 - Full quality takes about 15 to 19 seconds for each second of film on an Apple M1.
 - On a machine with no GPU the browser draws on the CPU. It works, and is far slower: on a GitHub runner a draft took about 116 seconds for each second of film, against about 4 on an Apple M1.
 
-The full documentation is at https://cineshot-eight.vercel.app/docs/ and in the repository, https://github.com/BearerOP/cineshot/tree/main/docs: quick start, styles, the plan format, a GitHub Actions workflow, how it works, and limits. The package also carries a Claude Code skill in its `skill` folder (`node_modules/cineshot/skill` once installed); copy that folder to `.claude/skills/cineshot` in a project.
+The full documentation is at https://cineshot.bearerop.in/docs/ and in the repository, https://github.com/BearerOP/cineshot/tree/main/docs: quick start, styles, the plan format, a GitHub Actions workflow, how it works, and limits. The package also carries a Claude Code skill in its `skill` folder (`node_modules/cineshot/skill` once installed); copy that folder to `.claude/skills/cineshot` in a project.
 
 ## Credits
 
