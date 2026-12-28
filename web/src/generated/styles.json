@@ -1,0 +1,59 @@
+{
+  "styles": [
+    {
+      "name": "studio",
+      "label": "Studio",
+      "blurb": "High-key studio. A white slab on warm grey, low oblique close-ups, a thin band of focus, hard cuts.",
+      "stage": "light",
+      "camera": "film",
+      "reveal": false
+    },
+    {
+      "name": "void",
+      "label": "Void",
+      "blurb": "Black void. The dark theme under a pool of light that trails the subject, steeper angles, flags.",
+      "stage": "dark",
+      "camera": "film",
+      "reveal": false
+    },
+    {
+      "name": "gallery",
+      "label": "Gallery",
+      "blurb": "A photographer's camera: a long lens, a level plane, the frame rolled a few degrees, slow pushes.",
+      "stage": "light",
+      "camera": "photo",
+      "reveal": false
+    },
+    {
+      "name": "noir",
+      "label": "Noir",
+      "blurb": "The photographer's long lens on the black stage: calm, wide pools of light, one slow push a shot.",
+      "stage": "dark",
+      "camera": "photo",
+      "reveal": false
+    },
+    {
+      "name": "blueprint",
+      "label": "Blueprint",
+      "blurb": "Opens on the wireframe drawing itself; its pieces rise as glass and land; then the film cuts in close.",
+      "stage": "dark",
+      "camera": "film",
+      "reveal": true
+    },
+    {
+      "name": "drafting",
+      "label": "Drafting",
+      "blurb": "The wireframe reveal on the light stage, then the studio cut.",
+      "stage": "light",
+      "camera": "film",
+      "reveal": true
+    }
+  ],
+  "defaultTakes": [
+    "studio",
+    "void",
+    "gallery",
+    "blueprint",
+    "studio:2"
+  ]
+}

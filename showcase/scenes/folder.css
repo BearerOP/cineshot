@@ -1,0 +1,8 @@
+.set{background:#f6f5f3;color:#1b1b18}
+.dark .set{background:#0d0d0e;color:#f3f2ef}
+.fs-page{width:980px;display:flex;flex-direction:column;gap:150px;padding-bottom:40px}
+.fs-head{display:flex;align-items:baseline;justify-content:space-between;padding:0 6px}
+.fs-title{font-size:22px;font-weight:600;letter-spacing:-.02em}
+.fs-meta{font-family:"Geist Mono",monospace;font-size:12px;letter-spacing:.04em;text-transform:uppercase;opacity:.5}
+.fs-shelf{display:flex;align-items:flex-end;justify-content:center;gap:56px}
+.fs-slot{display:flex}

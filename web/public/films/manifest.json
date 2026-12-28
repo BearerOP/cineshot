@@ -1,0 +1,782 @@
+[
+ {
+  "name": "card-spread",
+  "takes": [
+   {
+    "take": "blueprint",
+    "slug": "blueprint",
+    "style": "blueprint",
+    "label": "Blueprint",
+    "stage": "dark",
+    "seconds": 24.2,
+    "video": "/films/card-spread/blueprint.mp4",
+    "poster": "/films/card-spread/blueprint.jpg",
+    "quality": "draft"
+   },
+   {
+    "take": "gallery",
+    "slug": "gallery",
+    "style": "gallery",
+    "label": "Gallery",
+    "stage": "light",
+    "seconds": 19.2,
+    "video": "/films/card-spread/gallery.mp4",
+    "poster": "/films/card-spread/gallery.jpg",
+    "quality": "draft"
+   },
+   {
+    "take": "studio:2",
+    "slug": "studio-2",
+    "style": "studio",
+    "label": "Studio 2",
+    "stage": "light",
+    "seconds": 19.2,
+    "video": "/films/card-spread/studio-2.mp4",
+    "poster": "/films/card-spread/studio-2.jpg",
+    "quality": "draft"
+   },
+   {
+    "take": "studio",
+    "slug": "studio",
+    "style": "studio",
+    "label": "Studio",
+    "stage": "light",
+    "seconds": 19.2,
+    "video": "/films/card-spread/studio.mp4",
+    "poster": "/films/card-spread/studio.jpg",
+    "quality": "final"
+   },
+   {
+    "take": "void",
+    "slug": "void",
+    "style": "void",
+    "label": "Void",
+    "stage": "dark",
+    "seconds": 19.2,
+    "video": "/films/card-spread/void.mp4",
+    "poster": "/films/card-spread/void.jpg",
+    "quality": "draft"
+   }
+  ]
+ },
+ {
+  "name": "comet-text",
+  "takes": [
+   {
+    "take": "blueprint",
+    "slug": "blueprint",
+    "style": "blueprint",
+    "label": "Blueprint",
+    "stage": "dark",
+    "seconds": 21.5,
+    "video": "/films/comet-text/blueprint.mp4",
+    "poster": "/films/comet-text/blueprint.jpg",
+    "quality": "draft"
+   },
+   {
+    "take": "gallery",
+    "slug": "gallery",
+    "style": "gallery",
+    "label": "Gallery",
+    "stage": "light",
+    "seconds": 16.5,
+    "video": "/films/comet-text/gallery.mp4",
+    "poster": "/films/comet-text/gallery.jpg",
+    "quality": "draft"
+   },
+   {
+    "take": "studio:2",
+    "slug": "studio-2",
+    "style": "studio",
+    "label": "Studio 2",
+    "stage": "light",
+    "seconds": 16.5,
+    "video": "/films/comet-text/studio-2.mp4",
+    "poster": "/films/comet-text/studio-2.jpg",
+    "quality": "draft"
+   },
+   {
+    "take": "studio",
+    "slug": "studio",
+    "style": "studio",
+    "label": "Studio",
+    "stage": "light",
+    "seconds": 16.5,
+    "video": "/films/comet-text/studio.mp4",
+    "poster": "/films/comet-text/studio.jpg",
+    "quality": "final"
+   },
+   {
+    "take": "void",
+    "slug": "void",
+    "style": "void",
+    "label": "Void",
+    "stage": "dark",
+    "seconds": 16.5,
+    "video": "/films/comet-text/void.mp4",
+    "poster": "/films/comet-text/void.jpg",
+    "quality": "draft"
+   }
+  ]
+ },
+ {
+  "name": "feature-cards",
+  "takes": [
+   {
+    "take": "blueprint",
+    "slug": "blueprint",
+    "style": "blueprint",
+    "label": "Blueprint",
+    "stage": "dark",
+    "seconds": 24.6,
+    "video": "/films/feature-cards/blueprint.mp4",
+    "poster": "/films/feature-cards/blueprint.jpg",
+    "quality": "draft"
+   },
+   {
+    "take": "gallery",
+    "slug": "gallery",
+    "style": "gallery",
+    "label": "Gallery",
+    "stage": "light",
+    "seconds": 19.6,
+    "video": "/films/feature-cards/gallery.mp4",
+    "poster": "/films/feature-cards/gallery.jpg",
+    "quality": "draft"
+   },
+   {
+    "take": "studio:2",
+    "slug": "studio-2",
+    "style": "studio",
+    "label": "Studio 2",
+    "stage": "light",
+    "seconds": 19.6,
+    "video": "/films/feature-cards/studio-2.mp4",
+    "poster": "/films/feature-cards/studio-2.jpg",
+    "quality": "draft"
+   },
+   {
+    "take": "studio",
+    "slug": "studio",
+    "style": "studio",
+    "label": "Studio",
+    "stage": "light",
+    "seconds": 19.6,
+    "video": "/films/feature-cards/studio.mp4",
+    "poster": "/films/feature-cards/studio.jpg",
+    "quality": "final"
+   },
+   {
+    "take": "void",
+    "slug": "void",
+    "style": "void",
+    "label": "Void",
+    "stage": "dark",
+    "seconds": 19.6,
+    "video": "/films/feature-cards/void.mp4",
+    "poster": "/films/feature-cards/void.jpg",
+    "quality": "draft"
+   }
+  ]
+ },
+ {
+  "name": "folder",
+  "takes": [
+   {
+    "take": "blueprint",
+    "slug": "blueprint",
+    "style": "blueprint",
+    "label": "Blueprint",
+    "stage": "dark",
+    "seconds": 24,
+    "video": "/films/folder/blueprint.mp4",
+    "poster": "/films/folder/blueprint.jpg",
+    "quality": "draft"
+   },
+   {
+    "take": "gallery",
+    "slug": "gallery",
+    "style": "gallery",
+    "label": "Gallery",
+    "stage": "light",
+    "seconds": 19,
+    "video": "/films/folder/gallery.mp4",
+    "poster": "/films/folder/gallery.jpg",
+    "quality": "draft"
+   },
+   {
+    "take": "studio:2",
+    "slug": "studio-2",
+    "style": "studio",
+    "label": "Studio 2",
+    "stage": "light",
+    "seconds": 19,
+    "video": "/films/folder/studio-2.mp4",
+    "poster": "/films/folder/studio-2.jpg",
+    "quality": "draft"
+   },
+   {
+    "take": "studio",
+    "slug": "studio",
+    "style": "studio",
+    "label": "Studio",
+    "stage": "light",
+    "seconds": 19,
+    "video": "/films/folder/studio.mp4",
+    "poster": "/films/folder/studio.jpg",
+    "quality": "final"
+   },
+   {
+    "take": "void",
+    "slug": "void",
+    "style": "void",
+    "label": "Void",
+    "stage": "dark",
+    "seconds": 19,
+    "video": "/films/folder/void.mp4",
+    "poster": "/films/folder/void.jpg",
+    "quality": "draft"
+   }
+  ]
+ },
+ {
+  "name": "mailbox",
+  "takes": [
+   {
+    "take": "blueprint",
+    "slug": "blueprint",
+    "style": "blueprint",
+    "label": "Blueprint",
+    "stage": "dark",
+    "seconds": 19.2,
+    "video": "/films/mailbox/blueprint.mp4",
+    "poster": "/films/mailbox/blueprint.jpg",
+    "quality": "draft"
+   },
+   {
+    "take": "gallery",
+    "slug": "gallery",
+    "style": "gallery",
+    "label": "Gallery",
+    "stage": "light",
+    "seconds": 14.2,
+    "video": "/films/mailbox/gallery.mp4",
+    "poster": "/films/mailbox/gallery.jpg",
+    "quality": "draft"
+   },
+   {
+    "take": "studio:2",
+    "slug": "studio-2",
+    "style": "studio",
+    "label": "Studio 2",
+    "stage": "light",
+    "seconds": 14.2,
+    "video": "/films/mailbox/studio-2.mp4",
+    "poster": "/films/mailbox/studio-2.jpg",
+    "quality": "draft"
+   },
+   {
+    "take": "studio",
+    "slug": "studio",
+    "style": "studio",
+    "label": "Studio",
+    "stage": "light",
+    "seconds": 14.2,
+    "video": "/films/mailbox/studio.mp4",
+    "poster": "/films/mailbox/studio.jpg",
+    "quality": "final"
+   },
+   {
+    "take": "void",
+    "slug": "void",
+    "style": "void",
+    "label": "Void",
+    "stage": "dark",
+    "seconds": 14.2,
+    "video": "/films/mailbox/void.mp4",
+    "poster": "/films/mailbox/void.jpg",
+    "quality": "draft"
+   }
+  ]
+ },
+ {
+  "name": "peek-card",
+  "takes": [
+   {
+    "take": "blueprint",
+    "slug": "blueprint",
+    "style": "blueprint",
+    "label": "Blueprint",
+    "stage": "dark",
+    "seconds": 21.2,
+    "video": "/films/peek-card/blueprint.mp4",
+    "poster": "/films/peek-card/blueprint.jpg",
+    "quality": "draft"
+   },
+   {
+    "take": "gallery",
+    "slug": "gallery",
+    "style": "gallery",
+    "label": "Gallery",
+    "stage": "light",
+    "seconds": 16.2,
+    "video": "/films/peek-card/gallery.mp4",
+    "poster": "/films/peek-card/gallery.jpg",
+    "quality": "draft"
+   },
+   {
+    "take": "studio:2",
+    "slug": "studio-2",
+    "style": "studio",
+    "label": "Studio 2",
+    "stage": "light",
+    "seconds": 16.2,
+    "video": "/films/peek-card/studio-2.mp4",
+    "poster": "/films/peek-card/studio-2.jpg",
+    "quality": "draft"
+   },
+   {
+    "take": "studio",
+    "slug": "studio",
+    "style": "studio",
+    "label": "Studio",
+    "stage": "light",
+    "seconds": 16.2,
+    "video": "/films/peek-card/studio.mp4",
+    "poster": "/films/peek-card/studio.jpg",
+    "quality": "final"
+   },
+   {
+    "take": "void",
+    "slug": "void",
+    "style": "void",
+    "label": "Void",
+    "stage": "dark",
+    "seconds": 16.2,
+    "video": "/films/peek-card/void.mp4",
+    "poster": "/films/peek-card/void.jpg",
+    "quality": "draft"
+   }
+  ]
+ },
+ {
+  "name": "prize-card",
+  "takes": [
+   {
+    "take": "blueprint",
+    "slug": "blueprint",
+    "style": "blueprint",
+    "label": "Blueprint",
+    "stage": "dark",
+    "seconds": 19.2,
+    "video": "/films/prize-card/blueprint.mp4",
+    "poster": "/films/prize-card/blueprint.jpg",
+    "quality": "draft"
+   },
+   {
+    "take": "gallery",
+    "slug": "gallery",
+    "style": "gallery",
+    "label": "Gallery",
+    "stage": "light",
+    "seconds": 14.2,
+    "video": "/films/prize-card/gallery.mp4",
+    "poster": "/films/prize-card/gallery.jpg",
+    "quality": "draft"
+   },
+   {
+    "take": "studio:2",
+    "slug": "studio-2",
+    "style": "studio",
+    "label": "Studio 2",
+    "stage": "light",
+    "seconds": 14.2,
+    "video": "/films/prize-card/studio-2.mp4",
+    "poster": "/films/prize-card/studio-2.jpg",
+    "quality": "draft"
+   },
+   {
+    "take": "studio",
+    "slug": "studio",
+    "style": "studio",
+    "label": "Studio",
+    "stage": "light",
+    "seconds": 14.2,
+    "video": "/films/prize-card/studio.mp4",
+    "poster": "/films/prize-card/studio.jpg",
+    "quality": "final"
+   },
+   {
+    "take": "void",
+    "slug": "void",
+    "style": "void",
+    "label": "Void",
+    "stage": "dark",
+    "seconds": 14.2,
+    "video": "/films/prize-card/void.mp4",
+    "poster": "/films/prize-card/void.jpg",
+    "quality": "draft"
+   }
+  ]
+ },
+ {
+  "name": "reel",
+  "takes": [
+   {
+    "take": "gallery",
+    "slug": "gallery",
+    "style": "gallery",
+    "label": "Gallery",
+    "stage": "light",
+    "seconds": 37.2,
+    "video": "/films/reel/gallery.mp4",
+    "poster": "/films/reel/gallery.jpg",
+    "quality": "draft"
+   },
+   {
+    "take": "noir",
+    "slug": "noir",
+    "style": "noir",
+    "label": "Noir",
+    "stage": "dark",
+    "seconds": 37.2,
+    "video": "/films/reel/noir.mp4",
+    "poster": "/films/reel/noir.jpg",
+    "quality": "draft"
+   },
+   {
+    "take": "studio:2",
+    "slug": "studio-2",
+    "style": "studio",
+    "label": "Studio 2",
+    "stage": "light",
+    "seconds": 37.2,
+    "video": "/films/reel/studio-2.mp4",
+    "poster": "/films/reel/studio-2.jpg",
+    "quality": "draft"
+   },
+   {
+    "take": "studio",
+    "slug": "studio",
+    "style": "studio",
+    "label": "Studio",
+    "stage": "light",
+    "seconds": 37.2,
+    "video": "/films/reel/studio.mp4",
+    "poster": "/films/reel/studio.jpg",
+    "quality": "final"
+   },
+   {
+    "take": "void",
+    "slug": "void",
+    "style": "void",
+    "label": "Void",
+    "stage": "dark",
+    "seconds": 37.2,
+    "video": "/films/reel/void.mp4",
+    "poster": "/films/reel/void.jpg",
+    "quality": "final"
+   }
+  ]
+ },
+ {
+  "name": "soft-icons",
+  "takes": [
+   {
+    "take": "blueprint",
+    "slug": "blueprint",
+    "style": "blueprint",
+    "label": "Blueprint",
+    "stage": "dark",
+    "seconds": 23.4,
+    "video": "/films/soft-icons/blueprint.mp4",
+    "poster": "/films/soft-icons/blueprint.jpg",
+    "quality": "draft"
+   },
+   {
+    "take": "gallery",
+    "slug": "gallery",
+    "style": "gallery",
+    "label": "Gallery",
+    "stage": "light",
+    "seconds": 18.4,
+    "video": "/films/soft-icons/gallery.mp4",
+    "poster": "/films/soft-icons/gallery.jpg",
+    "quality": "draft"
+   },
+   {
+    "take": "studio:2",
+    "slug": "studio-2",
+    "style": "studio",
+    "label": "Studio 2",
+    "stage": "light",
+    "seconds": 18.4,
+    "video": "/films/soft-icons/studio-2.mp4",
+    "poster": "/films/soft-icons/studio-2.jpg",
+    "quality": "draft"
+   },
+   {
+    "take": "studio",
+    "slug": "studio",
+    "style": "studio",
+    "label": "Studio",
+    "stage": "light",
+    "seconds": 18.4,
+    "video": "/films/soft-icons/studio.mp4",
+    "poster": "/films/soft-icons/studio.jpg",
+    "quality": "final"
+   },
+   {
+    "take": "void",
+    "slug": "void",
+    "style": "void",
+    "label": "Void",
+    "stage": "dark",
+    "seconds": 18.4,
+    "video": "/films/soft-icons/void.mp4",
+    "poster": "/films/soft-icons/void.jpg",
+    "quality": "draft"
+   }
+  ]
+ },
+ {
+  "name": "subscription-calendar",
+  "takes": [
+   {
+    "take": "blueprint",
+    "slug": "blueprint",
+    "style": "blueprint",
+    "label": "Blueprint",
+    "stage": "dark",
+    "seconds": 22,
+    "video": "/films/subscription-calendar/blueprint.mp4",
+    "poster": "/films/subscription-calendar/blueprint.jpg",
+    "quality": "draft"
+   },
+   {
+    "take": "gallery",
+    "slug": "gallery",
+    "style": "gallery",
+    "label": "Gallery",
+    "stage": "light",
+    "seconds": 17,
+    "video": "/films/subscription-calendar/gallery.mp4",
+    "poster": "/films/subscription-calendar/gallery.jpg",
+    "quality": "draft"
+   },
+   {
+    "take": "studio:2",
+    "slug": "studio-2",
+    "style": "studio",
+    "label": "Studio 2",
+    "stage": "light",
+    "seconds": 17,
+    "video": "/films/subscription-calendar/studio-2.mp4",
+    "poster": "/films/subscription-calendar/studio-2.jpg",
+    "quality": "draft"
+   },
+   {
+    "take": "studio",
+    "slug": "studio",
+    "style": "studio",
+    "label": "Studio",
+    "stage": "light",
+    "seconds": 17,
+    "video": "/films/subscription-calendar/studio.mp4",
+    "poster": "/films/subscription-calendar/studio.jpg",
+    "quality": "final"
+   },
+   {
+    "take": "void",
+    "slug": "void",
+    "style": "void",
+    "label": "Void",
+    "stage": "dark",
+    "seconds": 17,
+    "video": "/films/subscription-calendar/void.mp4",
+    "poster": "/films/subscription-calendar/void.jpg",
+    "quality": "draft"
+   }
+  ]
+ },
+ {
+  "name": "tactile-button",
+  "takes": [
+   {
+    "take": "blueprint",
+    "slug": "blueprint",
+    "style": "blueprint",
+    "label": "Blueprint",
+    "stage": "dark",
+    "seconds": 23.8,
+    "video": "/films/tactile-button/blueprint.mp4",
+    "poster": "/films/tactile-button/blueprint.jpg",
+    "quality": "draft"
+   },
+   {
+    "take": "gallery",
+    "slug": "gallery",
+    "style": "gallery",
+    "label": "Gallery",
+    "stage": "light",
+    "seconds": 18.8,
+    "video": "/films/tactile-button/gallery.mp4",
+    "poster": "/films/tactile-button/gallery.jpg",
+    "quality": "draft"
+   },
+   {
+    "take": "studio:2",
+    "slug": "studio-2",
+    "style": "studio",
+    "label": "Studio 2",
+    "stage": "light",
+    "seconds": 18.8,
+    "video": "/films/tactile-button/studio-2.mp4",
+    "poster": "/films/tactile-button/studio-2.jpg",
+    "quality": "draft"
+   },
+   {
+    "take": "studio",
+    "slug": "studio",
+    "style": "studio",
+    "label": "Studio",
+    "stage": "light",
+    "seconds": 18.8,
+    "video": "/films/tactile-button/studio.mp4",
+    "poster": "/films/tactile-button/studio.jpg",
+    "quality": "draft"
+   },
+   {
+    "take": "void",
+    "slug": "void",
+    "style": "void",
+    "label": "Void",
+    "stage": "dark",
+    "seconds": 18.8,
+    "video": "/films/tactile-button/void.mp4",
+    "poster": "/films/tactile-button/void.jpg",
+    "quality": "draft"
+   }
+  ]
+ },
+ {
+  "name": "toast",
+  "takes": [
+   {
+    "take": "blueprint",
+    "slug": "blueprint",
+    "style": "blueprint",
+    "label": "Blueprint",
+    "stage": "dark",
+    "seconds": 23.8,
+    "video": "/films/toast/blueprint.mp4",
+    "poster": "/films/toast/blueprint.jpg",
+    "quality": "draft"
+   },
+   {
+    "take": "gallery",
+    "slug": "gallery",
+    "style": "gallery",
+    "label": "Gallery",
+    "stage": "light",
+    "seconds": 18.8,
+    "video": "/films/toast/gallery.mp4",
+    "poster": "/films/toast/gallery.jpg",
+    "quality": "draft"
+   },
+   {
+    "take": "studio:2",
+    "slug": "studio-2",
+    "style": "studio",
+    "label": "Studio 2",
+    "stage": "light",
+    "seconds": 18.8,
+    "video": "/films/toast/studio-2.mp4",
+    "poster": "/films/toast/studio-2.jpg",
+    "quality": "draft"
+   },
+   {
+    "take": "studio",
+    "slug": "studio",
+    "style": "studio",
+    "label": "Studio",
+    "stage": "light",
+    "seconds": 18.8,
+    "video": "/films/toast/studio.mp4",
+    "poster": "/films/toast/studio.jpg",
+    "quality": "draft"
+   },
+   {
+    "take": "void",
+    "slug": "void",
+    "style": "void",
+    "label": "Void",
+    "stage": "dark",
+    "seconds": 18.8,
+    "video": "/films/toast/void.mp4",
+    "poster": "/films/toast/void.jpg",
+    "quality": "draft"
+   }
+  ]
+ },
+ {
+  "name": "usage-meter",
+  "takes": [
+   {
+    "take": "blueprint",
+    "slug": "blueprint",
+    "style": "blueprint",
+    "label": "Blueprint",
+    "stage": "dark",
+    "seconds": 24.8,
+    "video": "/films/usage-meter/blueprint.mp4",
+    "poster": "/films/usage-meter/blueprint.jpg",
+    "quality": "draft"
+   },
+   {
+    "take": "gallery",
+    "slug": "gallery",
+    "style": "gallery",
+    "label": "Gallery",
+    "stage": "light",
+    "seconds": 19.8,
+    "video": "/films/usage-meter/gallery.mp4",
+    "poster": "/films/usage-meter/gallery.jpg",
+    "quality": "draft"
+   },
+   {
+    "take": "studio:2",
+    "slug": "studio-2",
+    "style": "studio",
+    "label": "Studio 2",
+    "stage": "light",
+    "seconds": 19.8,
+    "video": "/films/usage-meter/studio-2.mp4",
+    "poster": "/films/usage-meter/studio-2.jpg",
+    "quality": "draft"
+   },
+   {
+    "take": "studio",
+    "slug": "studio",
+    "style": "studio",
+    "label": "Studio",
+    "stage": "light",
+    "seconds": 19.8,
+    "video": "/films/usage-meter/studio.mp4",
+    "poster": "/films/usage-meter/studio.jpg",
+    "quality": "draft"
+   },
+   {
+    "take": "void",
+    "slug": "void",
+    "style": "void",
+    "label": "Void",
+    "stage": "dark",
+    "seconds": 19.8,
+    "video": "/films/usage-meter/void.mp4",
+    "poster": "/films/usage-meter/void.jpg",
+    "quality": "draft"
+   }
+  ]
+ }
+]

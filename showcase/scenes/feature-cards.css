@@ -1,0 +1,9 @@
+/* Feature Cards on a landing page: a heading, then the grid, four tiles to a row. */
+.fc-page{display:block}
+.fc-wrap{position:absolute;inset:0;padding:44px 40px 40px;display:flex;flex-direction:column;gap:30px}
+.fc-head{display:grid;grid-template-columns:1fr 1fr;column-gap:40px;align-items:end}
+.fc-eyebrow{grid-column:1/-1;margin:0 0 10px;font:500 12px/1 "Geist Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:hsl(var(--muted-foreground))}
+.fc-head h2{margin:0;font-size:34px;font-weight:600;line-height:1.12;letter-spacing:-.025em;max-width:15em}
+.fc-lede{margin:0 0 4px;justify-self:end;max-width:27em;font-size:15px;line-height:1.5;color:hsl(var(--muted-foreground))}
+.fc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.fc-tile{--fs-card-edge:var(--line-strong);--fs-font:Geist,system-ui,sans-serif;background:hsl(var(--background))}

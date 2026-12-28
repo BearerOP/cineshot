@@ -1,0 +1,10 @@
+{
+  "name": "cineshot-workspace",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.26.2",
+  "scripts": {
+    "cineshot": "node packages/cineshot/src/cli.mjs",
+    "test": "node --test \"packages/*/test/*.test.mjs\""
+  }
+}

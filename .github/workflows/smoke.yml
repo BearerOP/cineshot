@@ -1,0 +1,72 @@
+# Films the demo page on a runner on every push: the whole path (browser, compositor, ffmpeg) on a Linux
+# machine with no GPU, and the wall time of each take in the job summary. See packages/cineshot/test/smoke.mjs.
+name: Smoke
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: smoke-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      # What launch() adds by itself on a machine with no GPU, said here to save it the second start
+      # (see templates/cineshot.yml). The smoke run's render check tells when neither worked.
+      CINESHOT_CHROME_ARGS: --use-angle=swiftshader --enable-unsafe-swiftshader
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # The version comes from "packageManager" in package.json.
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # Before the unit tests: some of them start a browser.
+      - name: Fonts
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends fonts-noto-core fonts-noto-cjk fonts-noto-color-emoji fonts-liberation
+          fc-cache -f
+
+      - name: Browser
+        run: pnpm --filter cineshot exec playwright-core install --with-deps chromium
+
+      - name: What this runner has
+        run: |
+          nproc; free -h | sed -n 2p
+          google-chrome --version || echo "no Google Chrome: Playwright's Chromium will be used"
+          for face in sans-serif serif monospace "sans-serif:lang=ja" "sans-serif:lang=ko" "sans-serif:lang=zh-cn" emoji; do printf '%-24s %s\n' "$face" "$(fc-match "$face")"; done
+          node packages/cineshot/src/cli.mjs doctor
+
+      - name: Unit tests
+        run: pnpm test
+
+      # Even when a unit test failed: the times are what this job is for.
+      - name: Film the demo page
+        if: ${{ !cancelled() }}
+        run: node packages/cineshot/test/smoke.mjs --out "$RUNNER_TEMP/smoke"
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: smoke-${{ github.run_number }}
+          path: ${{ runner.temp }}/smoke
+          if-no-files-found: warn
+          retention-days: 5

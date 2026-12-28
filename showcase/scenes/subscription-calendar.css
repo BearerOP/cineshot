@@ -1,0 +1,3 @@
+/* The calendar at its full width (38rem), placed by the scene so the grid's middle is the page's. */
+.sc-set{display:block;font-family:Geist,system-ui,sans-serif}
+.sc-box{position:absolute;left:50%;width:608px;margin-left:-304px}

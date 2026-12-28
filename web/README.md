@@ -1,0 +1,15 @@
+# web
+
+The CineShot site: home, gallery and docs. Next.js (App Router), exported as static files.
+
+```bash
+pnpm --filter web dev      # http://localhost:3000
+pnpm --filter web build    # writes web/out, ready for any static host
+```
+
+- **Films**: `public/films/manifest.json` and the files it names. Replace them and build again; nothing about them is written in the code.
+- **Docs**: the markdown in `../docs`, read when the site is built. The sidebar order is in `src/lib/docs.ts`.
+- **Styles**: names and blurbs are copied from `packages/cineshot/src/direct.mjs` by `scripts/sync.mjs`, which runs before `dev` and `build`.
+- **Addresses**: `src/lib/site.ts` holds the repository URL and the site URL. Both are placeholders until the real ones exist. `NEXT_PUBLIC_SITE_URL` sets the site URL for a build; `NEXT_PUBLIC_BASE_PATH` serves the site under a folder (GitHub Pages).
+
+On Vercel: root directory `web`, framework Next.js, and leave "Include files outside the root directory" on, so the build can read `../docs` and `../packages`.

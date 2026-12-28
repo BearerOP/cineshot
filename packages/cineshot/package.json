@@ -1,0 +1,25 @@
+{
+  "name": "cineshot",
+  "version": "0.1.0",
+  "description": "Cinematic films of live UI: point it at a URL and choose from several takes. A low oblique camera, shallow focus, hard cuts.",
+  "type": "module",
+  "license": "MIT",
+  "bin": { "cineshot": "src/cli.mjs" },
+  "main": "./src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs",
+    "./package.json": "./package.json"
+  },
+  "files": ["src", "assets", "skill", "README.md", "NOTICE.md", "LICENSE"],
+  "engines": { "node": ">=20" },
+  "keywords": ["video", "ui", "component", "cinematic", "playwright", "demo", "product-film", "cli"],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "prepack": "node -e \"const fs=require('fs');const made=['LICENSE','NOTICE.md','README.md'].filter(f=>fs.existsSync('../../'+f)&&!fs.existsSync(f));made.forEach(f=>fs.copyFileSync('../../'+f,f));fs.writeFileSync('.prepacked',made.join('\\n'))\"",
+    "postpack": "node -e \"const fs=require('fs');if(fs.existsSync('.prepacked')){fs.readFileSync('.prepacked','utf8').split('\\n').filter(Boolean).forEach(f=>fs.rmSync(f,{force:true}));fs.rmSync('.prepacked')}\""
+  },
+  "dependencies": {
+    "ffmpeg-static": "^5.3.0",
+    "playwright-core": "^1.66.1"
+  }
+}

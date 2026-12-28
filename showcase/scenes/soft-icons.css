@@ -1,0 +1,4 @@
+/* The demo fills the page: the page is the panel it sits in on the site. */
+.si-set{display:block}
+.si{position:absolute;inset:0;display:grid;align-items:stretch}
+.si>div{height:100%}

@@ -1,0 +1,18 @@
+/* The page under the toasts: a list of deployments, hairlines only. It is there to be out of focus. */
+.tst{display:block;font-family:Geist,system-ui,sans-serif}
+.tst-page{position:absolute;inset:0;padding:44px 120px 0}
+.tst-crumb{margin:0;font-size:13px;color:hsl(var(--muted-foreground))}
+.tst-crumb span{opacity:.5;margin:0 4px}
+.tst h1{margin:10px 0 22px;font-size:40px;line-height:1.1;font-weight:600;letter-spacing:-0.03em}
+.tst ul{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.tst li{display:grid;grid-template-columns:20px 1fr 84px 92px 84px 40px;align-items:center;height:54px;border-bottom:1px solid var(--line);font-size:15px}
+.tst li i{width:8px;height:8px;border-radius:50%;background:hsl(var(--live))}
+.tst li i[data-state=building]{background:#d99a1c}
+.tst li b{font-weight:500;letter-spacing:-0.01em}
+.tst li code{font-family:"Geist Mono",ui-monospace,monospace;font-size:12.5px;color:hsl(var(--muted-foreground))}
+.tst li em{font-style:normal;font-size:13px;color:hsl(var(--muted-foreground))}
+.tst li time{font-size:13px;color:hsl(var(--muted-foreground));text-align:right}
+.dark .tst ul,.dark .tst li{border-color:rgb(255 255 255/.1)}
+.tst-slot,.tst-fan{position:fixed;left:50%;transform:translateX(-50%);pointer-events:none}
+.tst-slot{bottom:24px;width:400px;height:58px}
+.tst-fan{bottom:16px;width:470px;height:236px}

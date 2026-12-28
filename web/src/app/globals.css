@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+/* The films are the page. Everything else is one near-black ground, one text colour, one quieter
+   text colour and a hairline, so nothing competes with a frame of film. */
+@theme {
+  --color-ground: #0a0a0b;
+  --color-raise: #131314;
+  --color-ink: #ecebe7;
+  --color-quiet: #a09f99; /* 7.4:1 on ground */
+  --color-faint: #85847f; /* 5.2:1 on ground: timecodes, counts */
+  --color-line: rgb(255 255 255 / 0.1);
+  --color-line-strong: rgb(255 255 255 / 0.22);
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+html { background: var(--color-ground); color: var(--color-ink); color-scheme: dark; scrollbar-gutter: stable; }
+html:has(dialog[open]) { overflow: hidden; }
+body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+::selection { background: rgb(255 255 255 / 0.22); }
+
+:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; border-radius: 3px; }
+button { cursor: pointer; }
+
+/* In the components layer, so a utility on the same element can change it. */
+@layer components {
+  .wrap { width: 100%; max-width: 84rem; margin-inline: auto; padding-inline: 1.25rem; }
+  @media (min-width: 768px) { .wrap { padding-inline: 2.5rem; } }
+}
+
+/* Small uppercase mono: take names, counts, the slate under a film. */
+.slate { font-family: var(--font-mono); font-size: 0.6875rem; line-height: 1rem; letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* A frame of film: 16:9, a hairline so a black film still has an edge on the black page. */
+.frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 6px; background: #000; isolation: isolate; }
+.frame::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.09); pointer-events: none; z-index: 2; }
+.frame > img, .frame > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* Text links: underlined by a hairline that firms up on hover. */
+.link { text-decoration: underline; text-decoration-color: var(--color-line-strong); text-underline-offset: 0.3em; text-decoration-thickness: 1px; transition: text-decoration-color 150ms ease; }
+@media (hover: hover) { .link:hover { text-decoration-color: currentColor; } }
+
+/* Controls: plain text with a hairline box. */
+.ctl { display: inline-flex; white-space: nowrap; align-items: center; gap: 0.5rem; height: 2.25rem; padding-inline: 0.75rem; border-radius: 6px; box-shadow: inset 0 0 0 1px var(--color-line); color: var(--color-quiet); transition: color 150ms ease, box-shadow 150ms ease, transform 140ms var(--ease-out); }
+.ctl:active { transform: scale(0.97); }
+@media (hover: hover) { .ctl:hover { color: var(--color-ink); box-shadow: inset 0 0 0 1px var(--color-line-strong); } }
+
+/* The large view. It grows a little out of the page and the page dims behind it. */
+dialog.viewer { margin: auto; padding: 0; border: 0; background: transparent; color: inherit; width: min(100vw - 1.5rem, 82rem, (100dvh - 9rem) * 16 / 9); max-width: none; max-height: none; overflow: visible;
+  opacity: 1; transform: none; transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out); }
+dialog.viewer::backdrop { background: rgb(0 0 0 / 0.92); opacity: 1; transition: opacity 200ms ease; }
+@starting-style { dialog.viewer[open] { opacity: 0; transform: scale(0.98); } dialog.viewer[open]::backdrop { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.viewer { transition: opacity 150ms ease; }
+  @starting-style { dialog.viewer[open] { transform: none; } }
+  .ctl:active { transform: none; }
+  html { scroll-behavior: auto; }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+[id] { scroll-margin-top: 1.5rem; }
+
+/* ---- Docs: the markdown ---- */
+.prose { font-size: 1rem; line-height: 1.75; color: #d6d5d0; max-width: 44rem; overflow-wrap: break-word; }
+.prose > * + * { margin-top: 1.25rem; }
+.prose h2 { margin-top: 3.25rem; font-size: 1.375rem; line-height: 1.3; font-weight: 550; letter-spacing: -0.015em; color: var(--color-ink); text-wrap: balance; }
+.prose h3 { margin-top: 2.25rem; font-size: 1.0625rem; line-height: 1.4; font-weight: 550; letter-spacing: -0.01em; color: var(--color-ink); }
+.prose h4 { margin-top: 1.75rem; font-size: 1rem; font-weight: 550; color: var(--color-ink); }
+.prose h2 + *, .prose h3 + *, .prose h4 + * { margin-top: 0.75rem; }
+.prose > :first-child { margin-top: 0; }
+.prose .anchor { color: inherit; text-decoration: none; }
+@media (hover: hover) { .prose .anchor:hover::after { content: " #"; color: var(--color-faint); font-weight: 400; } }
+.prose p { text-wrap: pretty; }
+.prose a:not(.anchor) { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-line-strong); text-underline-offset: 0.25em; text-decoration-thickness: 1px; transition: text-decoration-color 150ms ease; }
+@media (hover: hover) { .prose a:not(.anchor):hover { text-decoration-color: currentColor; } }
+.prose strong { color: var(--color-ink); font-weight: 600; }
+.prose ul, .prose ol { padding-left: 1.35rem; }
+.prose ul { list-style: disc; }
+.prose ol { list-style: decimal; }
+.prose li + li, .prose li > ul, .prose li > ol { margin-top: 0.4rem; }
+.prose li::marker { color: var(--color-faint); }
+.prose :not(pre) > code { font-family: var(--font-mono); font-size: 0.875em; padding: 0.15em 0.4em; border-radius: 4px; background: rgb(255 255 255 / 0.07); color: var(--color-ink); }
+.prose blockquote { padding-left: 1rem; border-left: 2px solid var(--color-line-strong); color: var(--color-quiet); }
+.prose hr { border: 0; border-top: 1px solid var(--color-line); margin-block: 2.5rem; }
+.prose img, .prose video { border-radius: 6px; max-width: 100%; height: auto; }
+.prose .code { border-radius: 8px; background: var(--color-raise); box-shadow: inset 0 0 0 1px var(--color-line); overflow: hidden; }
+.prose .code figcaption { display: flex; align-items: center; justify-content: space-between; height: 2.25rem; padding-left: 1rem; padding-right: 0.375rem; border-bottom: 1px solid var(--color-line); font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-faint); }
+.prose .code .copy { height: 1.625rem; padding-inline: 0.625rem; border-radius: 5px; font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--color-quiet); transition: color 150ms ease, background-color 150ms ease, transform 140ms var(--ease-out); }
+.prose .code .copy:active { transform: scale(0.96); }
+.prose .code .copy[data-copied] { color: var(--color-ink); }
+@media (hover: hover) { .prose .code .copy:hover { color: var(--color-ink); background: rgb(255 255 255 / 0.07); } }
+.prose pre { overflow-x: auto; padding: 0.875rem 1rem; font-family: var(--font-mono); font-size: 0.8125rem; line-height: 1.7; color: var(--color-ink); tab-size: 2; }
+.prose pre:focus-visible { outline-offset: -2px; }
+/* Not named "table": Tailwind has a class of that name. */
+.prose .scroll-x { overflow-x: auto; }
+.prose table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; line-height: 1.5; }
+.prose th { text-align: left; font-weight: 500; color: var(--color-quiet); font-size: 0.8125rem; white-space: nowrap; }
+.prose th, .prose td { padding: 0.625rem 1rem 0.625rem 0; border-bottom: 1px solid var(--color-line); vertical-align: top; }
+
+/* An icon that replaces another arrives from slightly small and blurred. */
+.swap { display: grid; animation: swap 180ms var(--ease-out); }
+@keyframes swap { from { opacity: 0; transform: scale(0.8); filter: blur(2px); } }
+@media (prefers-reduced-motion: reduce) { .swap { animation: none; } }
+.prose td code, .prose th code { white-space: nowrap; }

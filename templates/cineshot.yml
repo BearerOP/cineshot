@@ -1,0 +1,149 @@
+# CineShot in your own GitHub account: films a page in several takes on a runner you pay for (or get free),
+# and leaves them as an artifact. Nothing is sent anywhere else: there is no hosted rendering.
+#
+# Use: copy this file to .github/workflows/cineshot.yml in any repository of yours, push, then
+#   Actions → CineShot → Run workflow → give the URL.
+# The run's artifact holds index.html (the takes side by side), the drafts and job.json.
+# When you have chosen, run it again with the same inputs and "final_take" set (studio, void:2, …).
+#
+# From the command line:  gh workflow run cineshot.yml -f url=https://example.com -f styles=studio,void
+name: CineShot
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: The page to film (https://…)
+        required: true
+        type: string
+      select:
+        description: "Film only this part of the page (a CSS selector, e.g. #pricing)"
+        required: false
+        type: string
+      styles:
+        description: "Takes to shoot (e.g. studio,void,gallery,studio:2). Empty: the default set"
+        required: false
+        type: string
+      hide:
+        description: "Hide these (CSS selectors, comma-separated: cookie banners, chat bubbles)"
+        required: false
+        type: string
+      final_take:
+        description: "Shoot this one take at full quality instead of drafts (e.g. void or studio:2)"
+        required: false
+        type: string
+
+  # --- Variant: film every preview deployment of a pull request ---------------------------------
+  # Vercel, Netlify, Cloudflare Pages and Render report each preview to GitHub as a deployment; this
+  # runs when one is ready, and films the address the host reported. Uncomment these two lines, and
+  # the `if:` under jobs.film.
+  # deployment_status:
+  #
+  # If your host does not report deployments but its preview address is predictable, use instead
+  #   pull_request:
+  # and set PREVIEW_URL below, e.g. https://deploy-preview-${{ github.event.number }}--your-site.netlify.app
+  # (a pull request's number is safe to put in an address; never build one from its title or branch name).
+
+# The job reads nothing from the repository and writes nothing to it.
+permissions:
+  contents: read
+
+concurrency:
+  group: cineshot-${{ github.ref }}-${{ inputs.url || github.event.deployment_status.environment_url || github.event.number }}
+  cancel-in-progress: true
+
+jobs:
+  film:
+    # if: github.event_name != 'deployment_status' || (github.event.deployment_status.state == 'success' && github.event.deployment.environment != 'Production')
+    runs-on: ubuntu-latest
+    # Drafts of five takes are minutes; one take at full quality is 60 frames a second of 1080p, drawn on the CPU.
+    timeout-minutes: 60
+    env:
+      # The version to run. Pin it (cineshot@0.1.0) to get the same film from the same inputs later.
+      CINESHOT_PACKAGE: cineshot@latest
+      # A runner has no GPU. Left alone, Chrome then composites in plain software, which draws the tilted
+      # plane wrongly; these make it composite through GL on the CPU (SwiftShader), which draws it right.
+      # CineShot finds this out by itself and starts the browser a second time; saying it here saves that.
+      CINESHOT_CHROME_ARGS: --use-angle=swiftshader --enable-unsafe-swiftshader
+      # Every input reaches the shell as a variable, never as text pasted into the script:
+      # a URL or selector holding quotes or $(…) stays a string.
+      URL: ${{ inputs.url || github.event.deployment_status.environment_url }}
+      # PREVIEW_URL: https://deploy-preview-${{ github.event.number }}--your-site.netlify.app
+      SELECT: ${{ inputs.select }}
+      STYLES: ${{ inputs.styles }}
+      HIDE: ${{ inputs.hide }}
+      FINAL_TAKE: ${{ inputs.final_take }}
+      OUT: cineshot-out
+    steps:
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Install CineShot
+        run: npm install --no-audit --no-fund "$CINESHOT_PACKAGE"
+
+      # Fonts first: a page that names no web font falls back to what the machine has, and text in a
+      # script it has no font for is drawn as boxes. The browser step below brings Liberation, a
+      # Japanese, a Chinese and a Thai face and colour emoji; this adds Noto for the rest (Korean included).
+      - name: Fonts
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends fonts-noto-core fonts-noto-cjk fonts-noto-color-emoji fonts-liberation
+          fc-cache -f
+
+      # The runner's own Chrome is used when it is there; this is the browser for when it is not,
+      # at the version this CineShot was tested with, and the system libraries either needs.
+      - name: Browser
+        run: npx playwright-core install --with-deps chromium
+
+      - name: Check the machine
+        run: npx cineshot doctor
+
+      - name: Film
+        run: |
+          set -euo pipefail
+          URL="${URL:-${PREVIEW_URL:-}}"
+          case "$URL" in
+            http://*|https://*) ;;
+            *) echo "::error::The URL must start with http:// or https://"; exit 2 ;;
+          esac
+          args=("--out=$OUT")
+          if [ -n "$SELECT" ]; then args+=("--select=$SELECT"); fi
+          if [ -n "$HIDE" ]; then args+=("--hide=$HIDE"); fi
+
+          if [ -n "$FINAL_TAKE" ]; then
+            # Stills of the take first (seconds): they write the plan that `pick` then shoots in full.
+            npx cineshot --stills "--styles=$FINAL_TAKE" "${args[@]}" -- "$URL"
+            npx cineshot pick "--out=$OUT" -- "$FINAL_TAKE"
+          else
+            if [ -n "$STYLES" ]; then args+=("--styles=$STYLES"); fi
+            # --no-serve: write the page to choose on and stop; nobody is here to open it.
+            npx cineshot --no-serve --no-open --jobs 2 "${args[@]}" -- "$URL"
+          fi
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "## CineShot"
+            echo
+            if [ -d "$OUT" ]; then
+              echo '```'
+              (cd "$OUT" && find . -type f \( -name '*.mp4' -o -name '*.sheet.jpg' -o -name index.html \) -exec ls -lh {} + | awk '{ print $5 "\t" $NF }')
+              echo '```'
+              echo
+              echo "Download the artifact below and open index.html to compare the takes."
+              if [ -z "$FINAL_TAKE" ]; then echo "Then run this workflow again with the same inputs and final_take set to the one you chose."; fi
+            else
+              echo "Nothing was filmed. The Film step's log says why."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: cineshot-${{ github.run_number }}${{ inputs.final_take && '-final' || '' }}
+          path: cineshot-out
+          if-no-files-found: error
+          # Films are big and these are drafts: keep them a week. Download the one you want to keep.
+          retention-days: 7

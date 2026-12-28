@@ -1,0 +1,10 @@
+/* A reply on a page: the question, the answer as it streams, and the demo's speed slider under it. */
+.ct-set{display:block}
+.ct{position:absolute;left:50%;top:0;bottom:0;width:624px;margin-left:-312px;display:flex;flex-direction:column;padding:44px 0 40px}
+.ct-top{display:flex;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid hsl(var(--foreground) / .12)}
+.ct-ask{margin:26px 0 0;font-size:20px;line-height:1.35;font-weight:500;letter-spacing:-.01em;max-width:30em}
+.ct-reply{margin:22px 0 0;white-space:pre-wrap}
+.ct-speed{margin-top:auto;padding-top:18px;border-top:1px solid hsl(var(--foreground) / .12)}
+/* The slider at a hand's width, so the thumb and the figure it sets are in one close-up. */
+.ct-speed>div{width:232px;flex:none}
+.ct-speed>span:last-child{min-width:3.4em;text-align:right}

@@ -1,0 +1,6 @@
+/* The meter is the object on the stage: its own card, with the shadow a slab would cast. */
+.um-set{font-family:Geist,system-ui,sans-serif}
+.um-set .usage-meter{width:780px;font-family:inherit;box-shadow:0 26px 40px rgb(0 0 0 / .18),0 1px 6px rgb(0 0 0 / .10)}
+.dark .um-set .usage-meter{box-shadow:none}
+/* Each dither cell is a square of whole pixels: keep it one in close-up. */
+.um-set .usage-meter__bar{image-rendering:pixelated}

@@ -1,0 +1,14 @@
+{
+  "name": "cineshot-showcase",
+  "private": true,
+  "type": "module",
+  "description": "Twelve components filmed from a portfolio's source: the stages, the plans, and the batch that shoots them for the site.",
+  "scripts": {
+    "build": "node build.mjs",
+    "film": "node ../packages/cineshot/src/cli.mjs",
+    "films": "node films.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

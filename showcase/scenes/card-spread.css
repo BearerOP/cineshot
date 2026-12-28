@@ -1,0 +1,7 @@
+.set{background:#f6f5f3;color:#1b1b18}
+.dark .set{background:#0d0d0e;color:#f3f2ef}
+.cs-page{width:1040px;display:flex;flex-direction:column;gap:34px}
+.cs-head{display:flex;align-items:baseline;justify-content:space-between;padding:0 6px}
+.cs-title{font-size:22px;font-weight:600;letter-spacing:-.02em}
+.cs-meta,.cs-foot{font-family:"Geist Mono",monospace;font-size:12px;letter-spacing:.04em;text-transform:uppercase;opacity:.5}
+.cs-foot{display:flex;justify-content:center;gap:28px}

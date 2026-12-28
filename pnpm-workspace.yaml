@@ -1,0 +1,7 @@
+packages:
+  - packages/*
+  - showcase
+  - web
+onlyBuiltDependencies:
+  - esbuild
+  - ffmpeg-static
