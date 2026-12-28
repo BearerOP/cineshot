@@ -4,7 +4,7 @@ CineShot has no hosted rendering. If you do not want to film on your own machine
 
 **Read this first.** Two things are not true yet:
 
-- **The workflow has never run on GitHub.** Its script was run on a Mac against a local page and against a stand-in for `npx`; the file passes `actionlint`. The font step, the browser step and the timings on a real runner are unverified.
+- **The template itself has never run on GitHub.** Its script was run on a Mac against a local page and against a stand-in for `npx`; the file passes `actionlint`. The project's own smoke workflow, which has the same font, browser and flag steps, does run on `ubuntu-latest` and passes (first run 2026-12-28).
 - **The package is not on npm.** The workflow installs `cineshot@latest` from npm, so it fails at its first step until the package is published.
 
 ## Why it runs in your account
@@ -74,9 +74,16 @@ Two things to know:
 
 ## How long it takes
 
-Unknown. No run has been timed on a runner.
+A long time. A runner has no GPU, so Chrome draws through GL on the CPU, and the blur behind the camera's focus is the expensive part.
 
-What is known, from a Mac: a runner has no GPU, and Chrome without one must draw through GL on the CPU (see below). On an Apple M1 that made the same stills 7 times slower (45 to 50 seconds against 6 to 7). On the same Mac with a GPU, and the machine very busy, the template's full-quality path took 609 seconds for a 15.6 second film. The job's timeout is 60 minutes; a full-quality take of a long film may not fit. Start with drafts of one or two styles.
+Measured on `ubuntu-latest` (4 cores, 16 GB) on 2026-12-28, filming the project's demo page:
+
+| What | Time |
+|---|---|
+| Stills of one take (a contact sheet) | 26 to 28 seconds |
+| One draft take, a 7.2 second film at 960x540 and 30 fps | 838 seconds: about 116 seconds for each second of film |
+
+The same draft takes about 28 seconds on an Apple M1 with its GPU. So on a runner, stills are practical and films are not quick: one draft take of a 15 second film needs about half an hour, and the job's timeout is 60 minutes. Ask for one style at a time, or use the runner for stills and film on your own machine. A full-quality take has not been timed on a runner; expect it not to fit in one job.
 
 ## Why the workflow sets Chrome flags
 

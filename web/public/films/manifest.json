@@ -296,6 +296,17 @@
     "video": "/films/mailbox/void.mp4",
     "poster": "/films/mailbox/void.jpg",
     "quality": "draft"
+   },
+   {
+    "take": "drafting",
+    "slug": "drafting",
+    "style": "drafting",
+    "label": "Drafting",
+    "stage": "light",
+    "seconds": 19.2,
+    "video": "/films/mailbox/drafting.mp4",
+    "poster": "/films/mailbox/drafting.jpg",
+    "quality": "final"
    }
   ]
  },
@@ -644,7 +655,7 @@
     "seconds": 18.8,
     "video": "/films/tactile-button/studio.mp4",
     "poster": "/films/tactile-button/studio.jpg",
-    "quality": "draft"
+    "quality": "final"
    },
    {
     "take": "void",
@@ -704,7 +715,7 @@
     "seconds": 18.8,
     "video": "/films/toast/studio.mp4",
     "poster": "/films/toast/studio.jpg",
-    "quality": "draft"
+    "quality": "final"
    },
    {
     "take": "void",
@@ -764,7 +775,7 @@
     "seconds": 19.8,
     "video": "/films/usage-meter/studio.mp4",
     "poster": "/films/usage-meter/studio.jpg",
-    "quality": "draft"
+    "quality": "final"
    },
    {
     "take": "void",

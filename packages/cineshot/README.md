@@ -9,7 +9,7 @@ npx cineshot https://your-site.com --stills    # contact sheets of every take, i
 npx cineshot https://your-site.com             # draft takes, then a page to choose on
 ```
 
-Needs Node 20 or newer and Google Chrome, or Playwright's Chromium (`npx playwright-core install chromium`). ffmpeg comes with the package. `npx cineshot doctor` checks all three. Run on macOS with Node 22 only so far.
+Needs Node 20 or newer and Google Chrome, or Playwright's Chromium (`npx playwright-core install chromium`). ffmpeg comes with the package. `npx cineshot doctor` checks all three. Run on macOS and on a Linux GitHub runner (far slower there, with no GPU) with Node 22.
 
 ## What you get
 
