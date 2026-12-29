@@ -21,7 +21,7 @@ export default function Gallery() {
       ) : (
         <>
           <p className="mt-4 max-w-[60ch] text-pretty text-[15px] leading-relaxed text-quiet sm:text-base">
-            {items.length} films of {all.length} subjects. Each subject has one plan, shot several ways. Hover a film to play it, or open it to see it large with sound.
+            {items.length} films of {all.length} subjects. Each subject has one plan, shot several ways. <span className="[@media(hover:none)]:hidden">Hover over a film to play it. </span>Open one to see it large, with playback controls.
           </p>
           <nav aria-label="Subjects" className="-mx-2 mt-8 flex flex-wrap">
             {all.map((c) => <a key={c.name} href={`#${c.name}`} className="slate rounded px-2 py-2 text-quiet transition-colors duration-150 hover:text-ink">{c.title}</a>)}

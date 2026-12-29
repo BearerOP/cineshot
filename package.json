@@ -5,6 +5,6 @@
   "packageManager": "pnpm@10.26.2",
   "scripts": {
     "cineshot": "node packages/cineshot/src/cli.mjs",
-    "test": "node --test \"packages/*/test/*.test.mjs\""
+    "test": "node --test \"packages/*/test/*.test.mjs\" \"web/test/*.test.mjs\""
   }
 }

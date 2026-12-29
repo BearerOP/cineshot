@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { doc, docs } from "@/lib/docs";
 import { REPO_URL } from "@/lib/site";
 import { Arrow } from "./icons";
+import { OnThisPage } from "./on-this-page";
 
 // One doc: its title, the markdown, the headings to jump to, and the pages before and after it.
 export function DocPage({ slug }: { slug: string }) {
@@ -39,14 +40,7 @@ export function DocPage({ slug }: { slug: string }) {
         </nav>
       </article>
       {page.headings.length > 1 && (
-        <nav aria-label="On this page" className="sticky top-8 hidden max-h-[calc(100dvh-4rem)] self-start overflow-y-auto xl:block">
-          <p className="slate text-faint">On this page</p>
-          <ul className="mt-3 space-y-2 text-[13px] leading-snug">
-            {page.headings.map((h) => (
-              <li key={h.id} className={h.depth === 3 ? "pl-3" : ""}><a href={`#${h.id}`} className="rounded text-quiet transition-colors duration-150 hover:text-ink">{h.text}</a></li>
-            ))}
-          </ul>
-        </nav>
+        <OnThisPage key={slug} title={page.title} headings={page.headings} />
       )}
     </div>
   );

@@ -25,8 +25,8 @@ button { cursor: pointer; }
 
 /* In the components layer, so a utility on the same element can change it. */
 @layer components {
-  .wrap { width: 100%; max-width: 84rem; margin-inline: auto; padding-inline: 1.25rem; }
-  @media (min-width: 768px) { .wrap { padding-inline: 2.5rem; } }
+  .wrap { width: 100%; max-width: 72rem; margin-inline: auto; padding-inline: 1.25rem; }
+  @media (min-width: 768px) { .wrap { padding-inline: 2rem; } }
 }
 
 /* Small uppercase mono: take names, counts, the slate under a film. */
@@ -46,20 +46,30 @@ button { cursor: pointer; }
 .ctl:active { transform: scale(0.97); }
 @media (hover: hover) { .ctl:hover { color: var(--color-ink); box-shadow: inset 0 0 0 1px var(--color-line-strong); } }
 
-/* The large view. It grows a little out of the page and the page dims behind it. */
-dialog.viewer { margin: auto; padding: 0; border: 0; background: transparent; color: inherit; width: min(100vw - 1.5rem, 82rem, (100dvh - 9rem) * 16 / 9); max-width: none; max-height: none; overflow: visible;
-  opacity: 1; transform: none; transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out); }
-dialog.viewer::backdrop { background: rgb(0 0 0 / 0.92); opacity: 1; transition: opacity 200ms ease; }
-@starting-style { dialog.viewer[open] { opacity: 0; transform: scale(0.98); } dialog.viewer[open]::backdrop { opacity: 0; } }
+/* The large view. The film flies to it from its place on the page (viewer.tsx) and the page dims behind it. */
+dialog.viewer { margin: auto; padding: 0; border: 0; background: transparent; color: inherit; width: min(100vw - 1.5rem, 82rem, (100dvh - 9rem) * 16 / 9); max-width: none; max-height: none; overflow: visible; outline: none; }
+dialog.viewer::backdrop { background: rgb(0 0 0 / 0.92); opacity: 0; transition: opacity 250ms ease-out; }
+dialog.viewer[data-shown]::backdrop { opacity: 1; transition-duration: 300ms; }
+@starting-style { dialog.viewer[data-shown]::backdrop { opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
   dialog.viewer { transition: opacity 150ms ease; }
-  @starting-style { dialog.viewer[open] { transform: none; } }
+  @starting-style { dialog.viewer[open] { opacity: 0; } }
   .ctl:active { transform: none; }
   html { scroll-behavior: auto; }
 }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 [id] { scroll-margin-top: 1.5rem; }
+
+/* ---- Docs: "On this page", as a tree, with the way to where the reader is lit ---- */
+.toc { position: relative; }
+.toc li { padding-left: 1.625rem; }
+.toc li[data-depth="3"] { padding-left: 2.5rem; }
+.toc a { display: block; padding-block: 0.25rem; border-radius: 4px; color: var(--color-quiet); transition: color 300ms ease; }
+.toc a[aria-current] { color: var(--color-ink); }
+@media (hover: hover) { .toc a:hover { color: var(--color-ink); } }
+.toc svg { position: absolute; top: 0; left: 0; overflow: visible; pointer-events: none; fill: none; }
+.toc__tree { stroke: rgb(255 255 255 / 0.14); }
 
 /* ---- Docs: the markdown ---- */
 .prose { font-size: 1rem; line-height: 1.75; color: #d6d5d0; max-width: 44rem; overflow-wrap: break-word; }

@@ -21,6 +21,7 @@ A pnpm workspace. Node 22, ES modules, no build step for the package.
 | `.github/workflows/smoke.yml` | This repository's own CI |
 | `docs/` | The documentation. `web/` renders these files, so a change here changes the site |
 | `web/` | The site (Next.js, static export). Films in `web/public/films` |
+| `api/preview.mjs` | The site's one server function: reads the title and share picture of the page typed on the home page |
 | `showcase/` | Components filmed from a site's source, with their plans. Needs that site's folder; see `showcase/README.md` |
 
 ## Set up
