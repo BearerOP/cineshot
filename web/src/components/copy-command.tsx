@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { Check, Copy } from "./icons";
+import { Morph } from "./morph";
 
 // A command in mono with a button that copies it. The icon turns to a tick for a moment.
 export function CopyCommand({ command, className = "" }: { command: string; className?: string }) {
@@ -14,12 +15,12 @@ export function CopyCommand({ command, className = "" }: { command: string; clas
     timer.current = setTimeout(() => setCopied(false), 1600);
   };
   return (
-    <div className={`flex h-11 max-w-full items-center rounded-[10px] bg-raise pl-4 pr-1.5 shadow-(--shadow-field) ${className}`}>
+    <div className={`flex h-11 max-w-full items-center rounded-xl bg-raise pl-4 pr-1.5 shadow-(--shadow-field) ${className}`}>
       <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap font-mono text-[12px] text-ink [scrollbar-width:none] sm:text-[13px]">
         <span className="select-none text-faint max-[400px]:hidden" aria-hidden>$ </span>{command}
       </code>
       <button type="button" onClick={copy} aria-label={copied ? "Copied" : "Copy command"} className="ml-2 grid size-8 shrink-0 place-items-center rounded-md text-quiet transition-[color,background-color,transform] duration-150 active:scale-[0.94] hover:bg-tint hover:text-ink">
-        <span key={String(copied)} className="swap">{copied ? <Check /> : <Copy />}</span>
+        <Morph on={copied} from={<Copy />} to={<Check />} />
       </button>
       <span className="sr-only" role="status">{copied ? "Copied to clipboard" : ""}</span>
     </div>

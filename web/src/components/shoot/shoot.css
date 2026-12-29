@@ -1,18 +1,22 @@
 /* The home page's own rules: the address field, the pinned scene, the call sheet, the facts. */
 .site-field { width: 100%; }
 @media (min-width: 1024px) { .site-field { width: 27rem; } }
-.site-field__box { display: flex; align-items: center; height: 3rem; padding-right: 0.375rem; border-radius: 10px; background: var(--color-raise); box-shadow: var(--shadow-field); font-family: var(--font-mono); font-size: 0.8125rem; transition: box-shadow 150ms ease; }
-@media (hover: hover) { .site-field__box:hover { box-shadow: 0 0 0 1px var(--color-line-strong); } }
-.site-field__box:has(input:focus-visible) { box-shadow: inset 0 0 0 1.5px var(--color-ink); }
-.site-field__cmd { flex: none; align-self: stretch; display: flex; align-items: center; padding-left: 1rem; white-space: pre; color: var(--color-quiet); cursor: text; }
-.site-field input { flex: 1; min-width: 0; align-self: stretch; padding: 0 0.5rem 0 1ch; background: none; color: var(--color-ink); outline: none; text-overflow: ellipsis; }
-.site-field input::placeholder { color: var(--color-faint); }
-.site-field__copy { flex: none; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 6px; color: var(--color-quiet); transition: color 150ms ease, background-color 150ms ease, transform 140ms var(--ease-out); }
-.site-field__copy:active { transform: scale(0.94); }
+.site-field__box { display: flex; align-items: center; height: 3.25rem; padding-right: 0.5rem; border-radius: 14px; background: var(--color-raise); box-shadow: var(--shadow-field), 0 0 0 0 transparent; font-family: var(--font-mono); font-size: 0.875rem; cursor: text; transition: box-shadow 200ms var(--ease-out); }
+@media (hover: hover) { .site-field__box:hover { box-shadow: var(--shadow-field), 0 0 0 1px var(--color-line-strong); } }
+/* Being typed in: a firm edge, and a soft band outside it. */
+.site-field__box:has(input:focus) { box-shadow: 0 0 0 1px var(--color-ink), 0 0 0 5px var(--color-tint); }
+.site-field__cmd { flex: none; align-self: stretch; display: flex; align-items: center; padding-left: 1.125rem; white-space: pre; color: var(--color-ink); cursor: text; user-select: none; }
+.site-field__sigil { margin-right: 0.75rem; color: var(--color-faint); }
+.site-field input { flex: 1; min-width: 0; align-self: stretch; padding: 0 0.75rem 0 1ch; background: none; color: var(--color-ink); caret-color: var(--color-ink); outline: none; text-overflow: ellipsis; }
+.site-field input::placeholder { color: var(--color-faint); opacity: 1; }
+.site-field__copy { flex: none; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 9px; color: var(--color-quiet); transition: color 150ms ease, background-color 150ms ease, scale 150ms ease-out; }
+.site-field__copy:active { scale: 0.96; }
 @media (hover: hover) { .site-field__copy:hover { color: var(--color-ink); background: var(--color-tint); } }
-.site-field__says { margin-top: 0.625rem; min-height: 1.25rem; font-size: 0.8125rem; line-height: 1.25rem; color: var(--color-quiet); text-wrap: pretty; }
+.site-field__says { margin-top: 0.75rem; padding-left: 1.125rem; min-height: 1.25rem; font-size: 0.8125rem; line-height: 1.25rem; color: var(--color-quiet); text-wrap: pretty; }
 /* 16px, or iOS zooms the page when the field is pressed. */
-@media (max-width: 639.98px) { .site-field input { font-size: 1rem; } .site-field__copy { width: 2.75rem; height: 2.75rem; } .rs-reel .ctl { height: 44px; } }
+@media (max-width: 639.98px) { .site-field__box { font-size: 1rem; } .site-field__sigil { margin-right: 0.5rem; } .site-field__copy { width: 2.75rem; height: 2.75rem; } .rs-reel .ctl { height: 44px; } }
+
+@media (max-width: 379.98px) { .site-field__sigil { display: none; } }
 
 /* ---- The pinned scene ---- */
 .rs-scrub { position: relative; height: 440vh; height: 440lvh; margin-top: -1.5rem; }

@@ -11,7 +11,7 @@
   --color-line: rgb(0 0 0 / 0.08);
   --color-line-strong: rgb(0 0 0 / 0.2);
   --color-tint: rgb(0 0 0 / 0.045); /* under the pointer, and behind the page you are on */
-  --shadow-field: 0 0 0 1px rgb(0 0 0 / 0.07), 0 1px 2px rgb(0 0 0 / 0.03), 0 10px 28px -16px rgb(0 0 0 / 0.16);
+  --shadow-field: 0 0 0 1px rgb(0 0 0 / 0.08), 0 1px 1px rgb(0 0 0 / 0.03), 0 4px 8px -4px rgb(0 0 0 / 0.05), 0 16px 32px -20px rgb(0 0 0 / 0.16);
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
   --font-serif: var(--font-instrument), Georgia, serif;
@@ -32,8 +32,8 @@
   --toc-glow: #fff;
   --frame-edge: rgb(255 255 255 / 0.09);
 }
-/* While the theme changes, every colour changes at once. */
-:root[data-switching] :is(*, *::before, *::after) { transition: none !important; }
+/* While the theme changes, every colour changes at once. Only the button's own icon is left to move. */
+:root[data-switching] :not(.morph > span), :root[data-switching] ::before, :root[data-switching] ::after { transition: none !important; }
 
 html { background: var(--color-ground); color: var(--color-ink); scrollbar-gutter: stable; }
 html:has(dialog[open]) { overflow: hidden; }
@@ -54,6 +54,8 @@ button { cursor: pointer; }
 
 /* The one word of a headline in the serif, a little larger so that the two faces look one size. */
 .serif { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: 1.1em; line-height: 1; letter-spacing: -0.01em; }
+
+:is(.prose, .rs-cap__title) .serif { font-size: 1.22em; } /* small headings need more of it */
 
 /* A frame of film: 16:9, a hairline so a film the colour of the page still has an edge. */
 .frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 6px; background: color-mix(in srgb, var(--color-ink) 6%, var(--color-ground)); isolation: isolate; }
@@ -131,8 +133,12 @@ dialog.viewer[data-shown]::backdrop { opacity: 1; transition-duration: 300ms; }
 .prose th { text-align: left; font-weight: 500; color: var(--color-quiet); font-size: 0.8125rem; white-space: nowrap; }
 .prose th, .prose td { padding: 0.625rem 1rem 0.625rem 0; border-bottom: 1px solid var(--color-line); vertical-align: top; }
 
-/* An icon that replaces another arrives from slightly small and blurred. */
-.swap { display: grid; animation: swap 180ms var(--ease-out); }
-@keyframes swap { from { opacity: 0; transform: scale(0.8); filter: blur(2px); } }
-@media (prefers-reduced-motion: reduce) { .swap { animation: none; } }
+/* Two icons in one place (morph.tsx): the one leaving shrinks and blurs, the one arriving comes into focus. */
+.morph { display: grid; place-items: center; }
+.morph > span { grid-area: 1 / 1; display: grid; }
+.morph[data-live] > span { transition: scale 300ms, opacity 300ms, filter 300ms; transition-timing-function: cubic-bezier(0.2, 0, 0, 1); }
+.morph:not([data-on]) > :last-child, .morph[data-on] > :first-child { scale: 0.25; opacity: 0; filter: blur(4px); }
+:root[data-theme="dark"] .morph--theme > :first-child { scale: 0.25; opacity: 0; filter: blur(4px); }
+:root[data-theme="dark"] .morph--theme > :last-child { scale: 1; opacity: 1; filter: none; }
+@media (prefers-reduced-motion: reduce) { .morph > span { scale: 1 !important; filter: none !important; } .morph[data-live] > span { transition: opacity 150ms ease; } }
 .prose td code, .prose th code { white-space: nowrap; }

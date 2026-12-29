@@ -1,9 +1,16 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { doc, docs } from "@/lib/docs";
+import { absolute, jsonLd, pageMeta } from "@/lib/meta";
 import { REPO_URL } from "@/lib/site";
+import { Accent } from "./accent";
 import { Arrow } from "./icons";
 import { OnThisPage } from "./on-this-page";
+
+export const docMeta = (slug: string) => {
+  const page = doc(slug);
+  return pageMeta({ title: `${page?.title ?? "Docs"} · CineShot docs`, description: page?.summary ?? "", path: `/docs/${slug}/` });
+};
 
 // One doc: its title, the markdown, the headings to jump to, and the pages before and after it.
 export function DocPage({ slug }: { slug: string }) {
@@ -16,7 +23,8 @@ export function DocPage({ slug }: { slug: string }) {
   return (
     <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-x-12 xl:grid-cols-[minmax(0,40rem)_12rem]">
       <article className="min-w-0">
-        <h1 className="text-balance text-2xl font-medium leading-[1.2] tracking-[-0.02em]">{page.title}</h1>
+        <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd({ "@type": "BreadcrumbList", itemListElement: [["CineShot", "/"], ["Docs", "/docs/"], [page.title, `/docs/${slug}/`]].map(([name, path], n) => ({ "@type": "ListItem", position: n + 1, name, item: absolute(path) })) })} />
+        <h1 className="text-balance text-2xl font-medium leading-[1.2] tracking-[-0.02em]"><Accent text={page.title} /></h1>
         {page.empty ? (
           <p className="mt-6 max-w-[52ch] text-sm leading-[1.6] text-quiet">
             This page has not been written yet. Until it is, the <a className="link text-ink" href={REPO_URL} target="_blank" rel="noreferrer">README on GitHub</a> is the reference.

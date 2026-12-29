@@ -1,6 +1,7 @@
 // The home page: a strip of film runs through a miniature film set, and the scroll bar runs the shoot.
 // The page being filmed is the visitor's own, once they have typed its address.
 import Link from "next/link";
+import { Accent } from "@/components/accent";
 import { Film } from "@/components/film";
 import { Arrow } from "@/components/icons";
 import { Reel } from "@/components/reel";
@@ -9,7 +10,19 @@ import { ShootProvider, SiteCommand } from "@/components/shoot/shoot";
 import { SiteField } from "@/components/shoot/site-field";
 import { Viewer } from "@/components/viewer";
 import { components, reel, styleFilms } from "@/lib/films";
+import { absolute, jsonLd, pageMeta } from "@/lib/meta";
+import { DESCRIPTION, REPO_URL, SITE_NAME, TAGLINE } from "@/lib/site";
 import "@/components/shoot/shoot.css";
+
+export const metadata = pageMeta({ title: `${SITE_NAME}: ${TAGLINE}`, description: DESCRIPTION, path: "/" });
+const LD = jsonLd(
+  { "@type": "WebSite", name: SITE_NAME, url: absolute("/"), description: DESCRIPTION },
+  {
+    "@type": "SoftwareApplication", name: SITE_NAME, url: absolute("/"), description: DESCRIPTION, image: absolute("/og.jpg"),
+    applicationCategory: "DeveloperApplication", operatingSystem: "macOS, Linux", softwareRequirements: "Node.js 20 or newer, Google Chrome",
+    license: "https://opensource.org/license/mit", downloadUrl: "https://www.npmjs.com/package/cineshot", sameAs: [REPO_URL], offers: { "@type": "Offer", price: 0, priceCurrency: "USD" },
+  },
+);
 
 const NUMERAL = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight"];
 const FACTS = [
@@ -34,6 +47,7 @@ export default function Home() {
 
   return (
     <ShootProvider>
+      <script type="application/ld+json" dangerouslySetInnerHTML={LD} />
       <section aria-labelledby="h1" className="wrap pt-8 sm:pt-12">
         <div className="grid grid-cols-1 gap-x-12 gap-y-6 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
@@ -52,7 +66,7 @@ export default function Home() {
       {film && (
         <section aria-labelledby="saw" className="wrap mt-20 sm:mt-28">
           <div className="grid grid-cols-1 gap-x-12 gap-y-4 lg:grid-cols-2 lg:items-end">
-            <h2 id="saw" className={h2}>What the camera saw</h2>
+            <h2 id="saw" className={h2}><Accent text="What the camera saw" word="saw" /></h2>
             <p className={`max-w-[54ch] ${copy}`}>
               CineShot shot this reel from a hand-written plan: real UI components on a tilted plane, a low camera, a thin band of focus. The names under it are its takes, the same film on other stages.
             </p>
@@ -63,7 +77,7 @@ export default function Home() {
 
       <section aria-labelledby="styles" className="wrap mt-20 sm:mt-28">
         <div className="grid grid-cols-1 gap-x-12 gap-y-4 lg:grid-cols-2 lg:items-end">
-          <h2 id="styles" className={h2}>{NUMERAL[styles.length] ?? styles.length} ways to dress the set</h2>
+          <h2 id="styles" className={h2}><Accent text={`${NUMERAL[styles.length] ?? styles.length} ways to dress the set`} word="dress" /></h2>
           <p className={`max-w-[54ch] ${copy}`}>
             A style is a stage and a camera. A run shoots five takes unless you ask for another mix with <code className="whitespace-nowrap font-mono text-[0.9em] text-ink">--styles studio,void</code>; add a number, as in <code className="whitespace-nowrap font-mono text-[0.9em] text-ink">void:2</code>, for another take in the same style.
           </p>
@@ -111,7 +125,7 @@ export default function Home() {
       <section aria-labelledby="yours" className="wrap mt-20 sm:mt-28">
         <div className="border-t border-line grid grid-cols-1 gap-x-12 gap-y-8 pt-10 sm:pt-14 lg:grid-cols-2">
           <div>
-            <h2 id="yours" className={`max-w-[16ch] ${h2}`}>The set is your machine. Your films stay on it.</h2>
+            <h2 id="yours" className={`max-w-[16ch] ${h2}`}><Accent text="The set is your machine. Your films stay on it." word="stay" /></h2>
             <p className={`mt-4 max-w-[46ch] ${copy}`}>
               The browser, the frames and the encoder all run locally, so CineShot can film localhost and pages behind your VPN. There is no account, and no server of ours in the filming.
             </p>

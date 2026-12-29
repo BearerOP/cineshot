@@ -9,7 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: at("/"), priority: 1 },
     { url: at("/gallery/"), priority: 0.8 },
-    { url: at("/docs/"), priority: 0.8 },
+    // Not /docs/: it shows the first of these.
     ...slugs().map((s) => ({ url: at(`/docs/${s}/`), priority: 0.6 })),
   ];
 }

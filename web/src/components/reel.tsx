@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Take } from "@/lib/films";
 import { Pause, Play, SoundOff, SoundOn } from "@/components/icons";
+import { Morph } from "@/components/morph";
 
 const time = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
@@ -77,10 +78,10 @@ export function Reel({ takes, title }: { takes: Take[]; title: string }) {
         </div>
         <div className="flex items-center gap-2">
           <button type="button" onClick={toggle} className="ctl text-[13px] max-sm:h-11">
-            <span key={String(playing)} className="swap">{playing ? <Pause /> : <Play />}</span>{playing ? "Pause" : "Play"}
+            <Morph on={playing} from={<Play />} to={<Pause />} /><span className="min-w-[5.2ch] text-left">{playing ? "Pause" : "Play"}</span>
           </button>
           <button type="button" onClick={() => setMuted((m) => !m)} className="ctl text-[13px] max-sm:h-11">
-            <span key={String(muted)} className="swap">{muted ? <SoundOff /> : <SoundOn />}</span>{muted ? "Unmute" : "Mute"}
+            <Morph on={muted} from={<SoundOn />} to={<SoundOff />} /><span className="min-w-[6.6ch] text-left">{muted ? "Unmute" : "Mute"}</span>
           </button>
         </div>
       </div>

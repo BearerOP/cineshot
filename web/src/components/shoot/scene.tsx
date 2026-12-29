@@ -39,8 +39,8 @@ export const TAKES = [
 const PICK = 1; // void
 const VOID: Mat = [0.85, 0.17, -0.42, 0.5, 0, 0]; // the slab in that take (shoot.css), as a whole frame made small
 
-export const STEPS = [
-  { at: 0.13, from: 0, title: "Give it a URL", body: "A deployed site, a preview or localhost. The page opens in headless Chrome on your machine." },
+export const STEPS: { at: number; from: number; title: string; word?: string; body: string }[] = [
+  { at: 0.13, from: 0, title: "Give it a URL", word: "URL", body: "A deployed site, a preview or localhost. The page opens in headless Chrome on your machine." },
   { at: 0.265, from: 0.15, title: "It plans the shots", body: "CineShot reads the page and marks what to frame and what to press." },
   { at: 0.52, from: 0.29, title: "It shoots five takes", body: "Each take is another stage and another camera. Drafts first, 960 × 540 at 30 fps." },
   { at: 0.765, from: 0.67, title: "You choose one", body: "The drafts sit side by side on a page in your browser. Nothing is uploaded." },

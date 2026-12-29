@@ -1,13 +1,14 @@
-import type { Metadata } from "next";
+import { Accent } from "@/components/accent";
 import { Film } from "@/components/film";
 import { Viewer } from "@/components/viewer";
 import { components } from "@/lib/films";
+import { pageMeta } from "@/lib/meta";
 
-export const metadata: Metadata = {
-  title: "Gallery",
-  description: "Every film on this site: UI components, each shot several ways from one plan.",
-  alternates: { canonical: "/gallery/" },
-};
+export const metadata = pageMeta({
+  title: "Film gallery: UI components, shot several ways · CineShot",
+  description: "Watch the films CineShot has shot of real UI components: cards, a mailbox, toasts, buttons and more, each in several styles from one plan.",
+  path: "/gallery/",
+});
 
 export default function Gallery() {
   const all = components();
@@ -15,7 +16,7 @@ export default function Gallery() {
   let n = 0;
   return (
     <div className="wrap pt-8 sm:pt-12">
-      <h1 className="text-[1.625rem] font-medium leading-[1.12] tracking-[-0.03em] sm:text-[2.125rem]">Gallery</h1>
+      <h1 className="text-[1.625rem] font-medium leading-[1.12] tracking-[-0.03em] sm:text-[2.125rem]"><Accent text="Film gallery" /></h1>
       {all.length === 0 ? (
         <p className="mt-4 text-quiet">No films have been added to this site yet.</p>
       ) : (
@@ -31,7 +32,7 @@ export default function Gallery() {
               <section key={c.name} id={c.name} aria-labelledby={`${c.name}-title`} className="mt-16 border-t border-line pt-6 first-of-type:mt-10 sm:mt-24 sm:first-of-type:mt-12">
                 <ul className="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
                   <li className="flex flex-col justify-between gap-2 pb-2 sm:pb-9">
-                    <h2 id={`${c.name}-title`} className="text-xl font-medium leading-[1.2] tracking-[-0.02em] sm:text-2xl">{c.title}</h2>
+                    <h2 id={`${c.name}-title`} className="text-xl font-medium leading-[1.2] tracking-[-0.02em] sm:text-2xl"><Accent text={c.title} /></h2>
                     <p className="slate text-faint">{c.takes.length} {c.takes.length === 1 ? "take" : "takes"}</p>
                   </li>
                   {c.takes.map((take) => <li key={take.slug}><Film take={take} title={c.title} index={n++} /></li>)}

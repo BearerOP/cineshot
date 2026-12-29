@@ -3,7 +3,9 @@
 // while it passes, and how far it has passed is the scene's p. With reduced motion nothing is
 // pinned: the five steps are five still figures.
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { Accent } from "@/components/accent";
 import { SoundOff, SoundOn } from "@/components/icons";
+import { Morph } from "@/components/morph";
 import { BEATS, STEPS, ShootStage, apply, stepOf } from "./scene";
 import { useShoot } from "./shoot";
 import { EXAMPLE } from "./site";
@@ -17,7 +19,7 @@ function Caption({ step }: { step: number }) {
     <div className="rs-cap" aria-hidden>
       <p className="rs-cap__n slate">0{step + 1} / 0{STEPS.length}</p>
       <div key={step} className="rs-cap__text">
-        <p className="rs-cap__title">{s.title}</p>
+        <p className="rs-cap__title"><Accent text={s.title} word={s.word} /></p>
         <p className="rs-cap__body">{s.body}</p>
       </div>
     </div>
@@ -133,7 +135,7 @@ export function Scrub() {
                 <li key={s.title}><button type="button" className="slate" aria-current={i === step ? "step" : undefined} onClick={() => go(i)}><span>{s.title}</span></button></li>
               ))}
             </ol>
-            <button type="button" className="rs-sound" onClick={toggleSound} aria-label={sound ? "Mute the set’s sounds" : "Unmute the set’s sounds"}><span key={String(sound)} className="swap">{sound ? <SoundOn /> : <SoundOff />}</span></button>
+            <button type="button" className="rs-sound" onClick={toggleSound} aria-label={sound ? "Mute the set’s sounds" : "Unmute the set’s sounds"}><Morph on={!sound} from={<SoundOn />} to={<SoundOff />} /></button>
           </div>
         </div>
       </div>
