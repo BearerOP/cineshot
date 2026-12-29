@@ -99,7 +99,7 @@ export function Viewer({ items, children }: { items: Item[]; children: ReactNode
                     initial={{ opacity: 0 }} animate={{ opacity: 1, transition: { duration: 0.25, delay: 0.1, ease: "easeOut" } }} exit={{ opacity: 0, transition: { duration: 0.12, ease: "easeOut" } }}
                   >
                     <p className="min-w-0" aria-live="polite">
-                      <span className="block truncate text-[15px] font-medium text-ink">{item.title}</span>
+                      <span className="block truncate text-sm font-medium text-ink">{item.title}</span>
                       <span className="slate mt-0.5 block text-quiet">{item.take.label}<span className="text-faint"> · {at + 1} of {items.length}</span></span>
                     </p>
                     <div className="flex shrink-0 items-center gap-2">

@@ -322,7 +322,7 @@ function Scene({ p, layout, site, page, rig, cue, onReady }: { p: number; layout
       <svg {...SVG}>
         <defs>
           <radialGradient id={`rs-pool-${id}`}><stop offset="0" className="rs-pool__in" /><stop offset="1" className="rs-pool__out" /></radialGradient>
-          <radialGradient id={`rs-glow-${id}`}><stop offset="0" stopColor="#fff1d6" stopOpacity="0.55" /><stop offset="0.35" stopColor="#ffe9c2" stopOpacity="0.2" /><stop offset="0.7" stopColor="#ffe9c2" stopOpacity="0.05" /><stop offset="1" stopColor="#ffe9c2" stopOpacity="0" /></radialGradient>
+          <radialGradient id={`rs-glow-${id}`}><stop offset="0" className="rs-beam" stopOpacity="0.55" /><stop offset="0.35" className="rs-beam" stopOpacity="0.2" /><stop offset="0.7" className="rs-beam" stopOpacity="0.05" /><stop offset="1" className="rs-beam" stopOpacity="0" /></radialGradient>
         </defs>
         {set.sides.map((f) => <path key={f.id} d={f.d} style={{ fill: f.c, stroke: f.c }} />)}
         <path className="rs-floor" d={set.top} />

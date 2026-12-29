@@ -14,27 +14,27 @@ export function DocPage({ slug }: { slug: string }) {
   const prev = all[i - 1];
   const next = all[i + 1];
   return (
-    <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-x-12 xl:grid-cols-[minmax(0,44rem)_12rem]">
+    <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-x-12 xl:grid-cols-[minmax(0,40rem)_12rem]">
       <article className="min-w-0">
-        <h1 className="text-[2rem] font-medium leading-[1.1] tracking-[-0.03em] sm:text-[2.5rem]">{page.title}</h1>
+        <h1 className="text-balance text-2xl font-medium leading-[1.2] tracking-[-0.02em]">{page.title}</h1>
         {page.empty ? (
-          <p className="mt-6 max-w-[52ch] text-[15px] leading-relaxed text-quiet">
+          <p className="mt-6 max-w-[52ch] text-sm leading-[1.6] text-quiet">
             This page has not been written yet. Until it is, the <a className="link text-ink" href={REPO_URL} target="_blank" rel="noreferrer">README on GitHub</a> is the reference.
           </p>
         ) : (
-          <div className="prose mt-8" dangerouslySetInnerHTML={{ __html: page.html }} />
+          <div className="prose mt-6" dangerouslySetInnerHTML={{ __html: page.html }} />
         )}
         <nav aria-label="More docs" className="mt-16 grid gap-4 border-t border-line pt-6 sm:grid-cols-2">
           {prev ? (
             <Link href={`/docs/${prev.slug}/`} className="group rounded">
               <span className="slate text-faint">Previous</span>
-              <span className="mt-1 block text-[15px] text-ink"><span className="link">{prev.title}</span></span>
+              <span className="mt-1 block text-sm text-ink"><span className="link">{prev.title}</span></span>
             </Link>
           ) : <span />}
           {next && (
             <Link href={`/docs/${next.slug}/`} className="group rounded sm:text-right">
               <span className="slate text-faint">Next</span>
-              <span className="mt-1 flex items-center gap-2 text-[15px] text-ink sm:justify-end"><span className="link">{next.title}</span><Arrow /></span>
+              <span className="mt-1 flex items-center gap-2 text-sm text-ink sm:justify-end"><span className="link">{next.title}</span><Arrow /></span>
             </Link>
           )}
         </nav>

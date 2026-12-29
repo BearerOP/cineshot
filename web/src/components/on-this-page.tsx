@@ -122,12 +122,12 @@ export function OnThisPage({ title, headings }: { title: string; headings: Headi
         {tree && (
           <svg width="44" height="1" aria-hidden>
             <defs>
-              <linearGradient ref={fade} id="toc-lit" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0.3" /><stop offset="1" stopColor="#fff" /></linearGradient>
-              <radialGradient id="toc-glow"><stop offset="0" stopColor="#fff" stopOpacity="0.8" /><stop offset="0.3" stopColor="#fff" stopOpacity="0.25" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></radialGradient>
+              <linearGradient ref={fade} id="toc-lit" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="var(--color-ink)" stopOpacity="0.25" /><stop offset="1" stopColor="var(--color-ink)" /></linearGradient>
+              <radialGradient id="toc-glow"><stop offset="0" stopColor="var(--toc-glow)" stopOpacity="0.8" /><stop offset="0.3" stopColor="var(--toc-glow)" stopOpacity="0.25" /><stop offset="1" stopColor="var(--toc-glow)" stopOpacity="0" /></radialGradient>
             </defs>
             <path className="toc__tree" d={`M${X} 0V${tree.at(-1)!.leave}${tree.map((b) => `M${X} ${b.leave}${curve(b)}`).join("")}`} />
             <path ref={lit} stroke="url(#toc-lit)" strokeWidth="1.25" />
-            <g ref={tip} style={{ opacity: 0 }}><circle r="11" fill="url(#toc-glow)" /><circle r="2.25" fill="#fff" /></g>
+            <g ref={tip} style={{ opacity: 0 }}><circle r="11" fill="url(#toc-glow)" /><circle r="2.25" fill="var(--color-ink)" /></g>
           </svg>
         )}
         <ul ref={list}>

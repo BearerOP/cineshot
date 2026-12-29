@@ -15,7 +15,7 @@ export function DocsNav({ pages }: { pages: { slug: string; title: string }[] })
           return (
             <li key={p.slug} className="shrink-0">
               <Link href={`/docs/${p.slug}/`} aria-current={here ? "page" : undefined}
-                className={`block whitespace-nowrap rounded-md px-3 py-2 text-sm transition-colors duration-150 hover:text-ink max-lg:px-2.5 max-lg:py-3 ${here ? "text-ink lg:bg-white/[0.06] max-lg:shadow-[inset_0_-1px_0_var(--color-ink)] max-lg:rounded-none" : "text-quiet"}`}>
+                className={`block whitespace-nowrap rounded-md px-3 py-1.5 text-[13px] leading-5 transition-colors duration-150 hover:text-ink max-lg:px-2.5 max-lg:py-3 ${here ? "text-ink lg:bg-tint max-lg:shadow-[inset_0_-1px_0_var(--color-ink)] max-lg:rounded-none" : "text-quiet"}`}>
                 {p.title}
               </Link>
             </li>
