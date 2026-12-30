@@ -36,21 +36,22 @@ const STYLES = opt("styles", "studio,void").split(",").map((s) => s.trim()).filt
 const TAKE = opt("take", "studio");
 const slug = (take) => take.replace(":", "-");
 
-// The hand-written plan: the pointer comes to the button, rests on it, presses. Short on purpose.
+// The hand-written plan: the pointer comes to the button, rests on it, presses. Short on purpose: a runner with
+// no GPU takes 75 to 170 seconds for each second of film, and a run is stopped at 15 minutes.
 const plan = {
   name: "demo", title: "CineShot smoke test", line: "Release notes", sub: "cineshot smoke test",
-  live: true, ui: { w: 1280, h: 800 }, endingLen: 1.6,
+  live: true, ui: { w: 1280, h: 800 }, endingLen: 0.8,
   scene: {
     url: DEMO,
     actions: [
-      { at: 0.5, do: "move", to: "#publish", dur: 0.7 },
-      { at: 2.3, do: "click", to: "#publish" },
-      { at: 4.2, do: "leave" },
+      { at: 0.1, do: "move", to: "#publish", dur: 0.5 },
+      { at: 1.3, do: "click", to: "#publish" },
+      { at: 2.2, do: "leave" },
     ],
     beats: [
-      { len: 2.0, on: "#publish", scale: "macro" },
-      { len: 1.8, on: "#publish", scale: "medium" },
-      { len: 1.8, on: "#card", scale: "wide" },
+      { len: 1.0, on: "#publish", scale: "macro" },
+      { len: 1.0, on: "#publish", scale: "medium" },
+      { len: 0.8, on: "#card", scale: "wide" },
     ],
   },
 };

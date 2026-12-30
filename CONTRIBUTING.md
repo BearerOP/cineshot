@@ -62,7 +62,7 @@ node packages/cineshot/test/smoke.mjs --out /tmp/cineshot-smoke
 It runs three steps and exits non-zero if any fails:
 
 1. Stills of `test/demo/index.html` from its address alone, one run for each style in `--styles` (default `studio,void`).
-2. One draft of a hand-written 7.2 second plan in which the button is pressed. It checks the size, the length, h264 video, aac audio and the poster.
+2. One draft of a hand-written 3.6 second plan in which the button is pressed. It checks the size, the length, h264 video, aac audio and the poster.
 3. The render check: the same stills from the browser as it starts and from one forced to draw through GL on the CPU. They must match (SSIM 0.985 or better). This is what catches Chrome's software compositor drawing the tilted plane wrongly.
 
 Flags: `--out <dir>`, `--styles a,b`, `--take <take>`, `--stills-only`, `--no-render-check`. On an Apple M1 the whole script takes about a minute and a half.
