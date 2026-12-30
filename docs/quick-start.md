@@ -7,7 +7,7 @@ Everything runs on your own machine. Nothing is uploaded, and there is no hosted
 ## What you need
 
 - **Node 20 or newer.** It has been run on Node 22 on macOS only. Linux, Windows and Node 20 are untested.
-- **Google Chrome.** If Chrome is not installed, CineShot uses Playwright's Chromium, which you install once with `npx playwright-core install chromium`.
+- **Google Chrome or Microsoft Edge.** With neither, CineShot offers to download Chromium (about 200 MB) the first time you film. In a script, where nobody is there to answer, run `npx cineshot install-browser` first.
 - **ffmpeg.** Nothing to install: a copy comes with the package. If an `ffmpeg` is already on your PATH, that one is used.
 
 Check the machine with:
@@ -177,6 +177,7 @@ cineshot plan <url> [--out plan.json]               write the plan, to edit by h
 cineshot shoot <film.json> [--draft|--final|--fine] [--stills] [--out film.mp4]
 cineshot styles [--json]                            list the styles
 cineshot doctor                                     check Node, the browser and ffmpeg
+cineshot install-browser                            download Chromium, for a machine with no Chrome or Edge
 cineshot --help, cineshot --version
 ```
 

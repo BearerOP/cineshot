@@ -109,5 +109,6 @@ Progress is reported once for each quarter of a second of film, so a short full-
 - **A looping animation's starting point is not controlled.** It keeps the phase it reached while the page loaded.
 - **Opening the browser automatically** (`open`, `xdg-open`, `start`) was never exercised in testing; every test passed `--no-open`.
 - **The Fine checkbox on the chooser page** was tested with a stand-in for the shoot. `pick --fine` from the command line was run for real.
-- **`cineshot doctor`'s failure messages** (no browser, no ffmpeg) were never seen for real.
+- **Filming with Microsoft Edge** was never tried on a real Edge, only that it is looked for after Chrome. Playwright's Chromium was tried on macOS, with Chrome hidden from it.
+- **`cineshot doctor`'s message for a missing ffmpeg** was never seen for real.
 - **Safari and Firefox** were not tried for the chooser page.

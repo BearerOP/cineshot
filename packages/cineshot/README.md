@@ -9,7 +9,7 @@ npx cineshot https://your-site.com --stills    # contact sheets of every take, i
 npx cineshot https://your-site.com             # draft takes, then a page to choose on
 ```
 
-Needs Node 20 or newer and Google Chrome, or Playwright's Chromium (`npx playwright-core install chromium`). ffmpeg comes with the package: an `ffmpeg` on your PATH is used when there is one, otherwise the binary that the `ffmpeg-static` dependency downloads at install time (a GPL-3.0-or-later build, run as a separate program). With pnpm, allow that download with `pnpm approve-builds`. `npx cineshot doctor` checks all three. Run on macOS and on a Linux GitHub runner (far slower there, with no GPU) with Node 22.
+Needs Node 20 or newer and Google Chrome or Microsoft Edge. With neither, it offers to download Chromium (in a script: `npx cineshot install-browser`). ffmpeg comes with the package: an `ffmpeg` on your PATH is used when there is one, otherwise the binary that the `ffmpeg-static` dependency downloads at install time (a GPL-3.0-or-later build, run as a separate program). With pnpm, allow that download with `pnpm approve-builds`. `npx cineshot doctor` checks all three. Run on macOS and on a Linux GitHub runner (far slower there, with no GPU) with Node 22.
 
 ## What you get
 
@@ -27,6 +27,7 @@ cineshot plan <url> [--out plan.json]               write the plan, to edit by h
 cineshot shoot <film.json> [--draft|--final|--fine] [--stills] [--out film.mp4]
 cineshot styles                                     the six styles
 cineshot doctor                                     check Node, the browser and ffmpeg
+cineshot install-browser                            download Chromium, for a machine with no Chrome or Edge
 ```
 
 | Flag | Meaning |

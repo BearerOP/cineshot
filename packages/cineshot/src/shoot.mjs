@@ -25,6 +25,7 @@ import http from "node:http";
 import { createRequire } from "node:module";
 import { dirname, extname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { startBrowser } from "./find-browser.mjs";
 import { CONTEXT, loadPage } from "./url/load.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -32,10 +33,9 @@ const PACKAGE = dirname(HERE);
 const BROWSER = join(HERE, "browser");
 const ASSETS = join(PACKAGE, "assets");
 const require = createRequire(import.meta.url);
-const { chromium } = require("playwright-core");
 export const FFMPEG = spawnSync("ffmpeg", ["-version"]).status === 0 ? "ffmpeg" : require("ffmpeg-static");
 
-// Chrome if it is installed, else Playwright's own Chromium (npx playwright-core install chromium).
+// Chrome, Edge or Playwright's own Chromium: the first that is installed (see find-browser.mjs).
 // opts: args (more flags; CINESHOT_CHROME_ARGS in the environment adds its own, split on spaces),
 //       handleSIGINT / handleSIGTERM / handleSIGHUP: false when the caller stops the browser itself,
 //       gl: false to take the browser as it comes (see below), warn
@@ -50,12 +50,8 @@ export async function launch(opts = {}) {
   const extra = [...(process.env.CINESHOT_CHROME_ARGS ?? "").split(/\s+/).filter(Boolean), ...(opts.args ?? [])];
   const signals = Object.fromEntries(["handleSIGINT", "handleSIGTERM", "handleSIGHUP"].filter((k) => opts[k] != null).map((k) => [k, opts[k]]));
   const start = async (more) => {
-    const options = { headless: true, ...signals, args: ["--hide-scrollbars", "--autoplay-policy=no-user-gesture-required", ...more] };
-    try { return await chromium.launch({ ...options, channel: "chrome" }); }
-    catch {
-      try { return await chromium.launch(options); }
-      catch (error) { throw new Error(`No browser to film with. Install Chrome, or run: npx playwright-core install chromium\n${error.message.split("\n")[0]}`); }
-    }
+    const { browser } = await startBrowser({ headless: true, ...signals, args: ["--hide-scrollbars", "--autoplay-policy=no-user-gesture-required", ...more] });
+    return browser;
   };
   const browser = await start(extra);
   if (opts.gl === false || extra.some((a) => a.startsWith("--use-angle") || a.startsWith("--use-gl"))) return browser;

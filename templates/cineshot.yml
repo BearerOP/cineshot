@@ -59,7 +59,7 @@ jobs:
     # Drafts of five takes are minutes; one take at full quality is 60 frames a second of 1080p, drawn on the CPU.
     timeout-minutes: 60
     env:
-      # The version to run. Pin it (cineshot@0.1.0) to get the same film from the same inputs later.
+      # The version to run. Pin it (cineshot@0.2.0) to get the same film from the same inputs later.
       CINESHOT_PACKAGE: cineshot@latest
       # A runner has no GPU. Left alone, Chrome then composites in plain software, which draws the tilted
       # plane wrongly; these make it composite through GL on the CPU (SwiftShader), which draws it right.

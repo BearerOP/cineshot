@@ -4,8 +4,8 @@
 // Exit codes: 0 done, 1 something failed (a take, a check, a file), 2 the command line was wrong, 130 stopped with Ctrl-C.
 import { spawn, spawnSync } from "node:child_process";
 import { existsSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
-import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
+import { createInterface } from "node:readline";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { direct, STYLES } from "./direct.mjs";
 import { DEFAULT_TAKES, defaultTakes, loadJob, pick, roll, saveJob, takes } from "./takes.mjs";
@@ -22,6 +22,7 @@ const USAGE = `cineshot ${PACKAGE.version}: cinematic films of live UI
   cineshot shoot <film.json> [--draft|--final|--fine] [--stills] [--out film.mp4]
   cineshot styles                                   the styles a take can be shot in
   cineshot doctor                                   check Node, the browser and ffmpeg
+  cineshot install-browser                          download Chromium, for a machine with no Chrome or Edge
 
 Takes
   --styles <a,b:2>    takes to shoot: ${Object.keys(STYLES).join(", ")}; "style:2" is another seed
@@ -90,6 +91,7 @@ const COMMANDS = {
   shoot: { words: [1, 1], flags: "draft final fine stills out scenes mblur jobs styles", usage: "cineshot shoot <film.json> [--draft|--final|--fine] [--stills] [--out film.mp4]" },
   styles: { words: [0, 0], flags: "json", usage: "cineshot styles [--json]" },
   doctor: { words: [0, 0], flags: "", usage: "cineshot doctor" },
+  "install-browser": { words: [0, 0], flags: "", usage: "cineshot install-browser" },
 };
 const SHORT = { "-h": "--help", "-v": "--version", "-V": "--version" };
 
@@ -182,33 +184,50 @@ function openBrowser(url) {
   try { spawn(command, args, { stdio: "ignore", detached: true }).on("error", () => {}).unref(); } catch {}
 }
 
+// A yes-or-no question on the terminal: Enter is yes; Ctrl-D, or being stopped, is no.
+export function confirm(question, { signal, input = process.stdin, output = process.stderr } = {}) {
+  return new Promise((done) => {
+    const rl = createInterface({ input, output });
+    const end = (answer) => { signal?.removeEventListener("abort", no); done(answer); rl.close(); };
+    const no = () => end(false);
+    signal?.addEventListener("abort", no, { once: true });
+    rl.on("SIGINT", () => process.emit("SIGINT")); // readline keeps Ctrl-C to itself
+    rl.on("close", no);
+    rl.question(`${question} [Y/n] `, (text) => end(/^(y(es)?)?$/i.test(text.trim())));
+  });
+}
+
+// Finds a browser before any work is done, and offers to download one if there is none. Someone has to be there
+// to say yes: a script or a CI job gets the error, which names the command.
+async function readyBrowser({ signal, say = console.error } = {}) {
+  const { startBrowser, installBrowser, NoBrowser } = await import("./find-browser.mjs");
+  const look = async () => { const { browser } = await startBrowser({ headless: true }); await browser.close(); };
+  try { return await look(); }
+  catch (error) {
+    if (!(error instanceof NoBrowser) || !error.fetchable || !process.stdin.isTTY || !process.stderr.isTTY || process.env.CI) throw error;
+    say("There is no Chrome or Edge here to film with.");
+    if (!(await confirm("Download Chromium for CineShot to use (about 200 MB)?", { signal }))) throw error;
+    await installBrowser({ signal });
+    await look();
+  }
+}
+
 // Node, a browser to film with, and ffmpeg. Returns the exit code.
 async function doctor(say = console.log) {
   let bad = 0;
   const line = (ok, what, hint) => { if (!ok) bad++; say(`${ok ? "✓" : "✗"} ${what}${!ok && hint ? `\n    ${hint}` : ""}`); };
   const need = Number(/\d+/.exec(PACKAGE.engines.node)[0]);
   line(Number(process.versions.node.split(".")[0]) >= need, `Node ${process.versions.node}`, `cineshot needs Node ${need} or newer.`);
-  let chromium = null;
-  try { ({ chromium } = createRequire(import.meta.url)("playwright-core")); } catch (error) { line(false, "playwright-core is not installed", error.message.split("\n")[0]); }
-  if (chromium) {
-    const options = { headless: true, args: ["--hide-scrollbars"] };
-    const tried = [];
-    let found = null, gpu = null;
-    for (const [name, more] of [["Chrome", { channel: "chrome" }], ["Playwright's Chromium", {}]]) {
-      try {
-        const browser = await chromium.launch({ ...options, ...more });
-        found = `${name} ${browser.version()}`;
-        // Asked of the browser as it starts by itself; a shoot moves one that says "software" onto GL on the CPU.
-        const { compositing } = await import("./shoot.mjs");
-        gpu = await compositing(browser);
-        await browser.close();
-        break;
-      }
-      catch (error) { tried.push(`${name}: ${error.message.split("\n")[0]}`); }
-    }
-    line(!!found, found ? `${found}${tried.length ? " (Chrome itself was not found; this one does as well)" : ""}` : "No browser to film with", `Install Chrome, or run: npx playwright-core install chromium\n    ${tried.join("\n    ")}`);
-    if (found) say(gpu === "disabled_software" ? "  It has no GPU to composite with here: films are drawn through GL on the CPU, several times slower." : gpu ? "  It composites on the GPU." : "  It would not say how it composites.");
-  }
+  try {
+    const { startBrowser } = await import("./find-browser.mjs");
+    const { browser, name } = await startBrowser({ headless: true, args: ["--hide-scrollbars"] });
+    line(true, `${name} ${browser.version()}`);
+    // Asked of the browser as it starts by itself; a shoot moves one that says "software" onto GL on the CPU.
+    const { compositing } = await import("./shoot.mjs");
+    const gpu = await compositing(browser);
+    await browser.close();
+    say(gpu === "disabled_software" ? "  It has no GPU to composite with here: films are drawn through GL on the CPU, several times slower." : gpu ? "  It composites on the GPU." : "  It would not say how it composites.");
+  } catch (error) { line(false, error.message); }
   try {
     const { FFMPEG } = await import("./shoot.mjs");
     const version = spawnSync(FFMPEG, ["-version"], { encoding: "utf8" });
@@ -257,6 +276,9 @@ export async function main(argv) {
   const stopped = new Promise((done) => stop.signal.addEventListener("abort", done, { once: true }));
   const fail = (message) => { show.end(); console.error(`cineshot: ${message}`); return 1; };
 
+  let ready = null;
+  const browser = () => (ready ??= readyBrowser({ signal: stop.signal }));
+
   // What the planner said of the page: the shoot finds the same things, and need not say them again.
   const planned = [];
   // A plan from a URL (written for it), a .json file, or a module's default export.
@@ -270,6 +292,7 @@ export async function main(argv) {
     }
     if (isUrl(source)) {
       const url = /^localhost/.test(source) ? `http://${source}` : source;
+      await browser();
       const { autoplan } = await import("./url/autoplan.mjs");
       show.log(`looking at ${url}…`);
       const plan = await autoplan({ url, select: flags.select ?? null, hide: flags.hide ?? [], ui: flags.size ?? { w: 1280, h: 800 }, warn: (m) => { planned.push(m); show.warn(`  ${m}`); } });
@@ -309,12 +332,19 @@ export async function main(argv) {
   }
 
   try {
-    if (command === "shoot") {
+    if (command === "install-browser") {
+      const { installBrowser, startBrowser } = await import("./find-browser.mjs");
+      await installBrowser({ signal: stop.signal });
+      const found = await startBrowser({ headless: true });
+      await found.browser.close();
+      console.log(`Ready to shoot, with ${found.name}.`);
+    } else if (command === "shoot") {
       const file = resolve(words[0]);
       if (!existsSync(file)) return fail(`No such file: ${words[0]}`);
       let film = JSON.parse(readFileSync(file, "utf8"));
       // A plan is filmed as its first take.
       if (!film.scenes?.[0]?.shots) film = direct(film, flags.styles?.[0] ?? "studio", file);
+      await browser();
       const out = resolve(flags.out ?? film.out ?? `${film.name ?? "film"}.mp4`);
       await roll({ take: film.take ?? film.name ?? "film", ...film }, { quality: flags.draft ? "draft" : flags.fine ? "fine" : "final", stills: !!flags.stills, out, base: dirname(file), scenes: flags.scenes, mblur: flags.mblur, jobs: flags.jobs, log: show.log, warn: show.warn }, { signal: stop.signal, progress: show.progress });
     } else if (command === "plan") {
@@ -326,6 +356,7 @@ export async function main(argv) {
       const outDir = resolve(flags.out ?? ".");
       if (!existsSync(join(outDir, "job.json"))) return fail(`No takes in ${outDir}. Give the folder the takes were shot into: cineshot pick ${words[0]} --out <dir>`);
       const { plan, planPath } = await loadJob(outDir);
+      await browser();
       await pick(plan, words[0], { planPath, outDir, fine: !!flags.fine, jobs: flags.jobs, log: show.log, warn: show.warn, progress: show.progress, signal: stop.signal });
     } else if (command === "open") {
       const outDir = resolve(words[0] ?? ".");
@@ -333,6 +364,7 @@ export async function main(argv) {
       return await host(outDir);
     } else {
       const { plan, planPath } = await planFrom(words[0]);
+      await browser();
       if (stop.signal.aborted) return 130;
       const outDir = resolve(flags.out ?? join("cineshot-out", plan.name));
       saveJob(outDir, plan, planPath);

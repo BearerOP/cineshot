@@ -18,13 +18,12 @@ import { spawnSync } from "node:child_process";
 import { appendFileSync, existsSync, mkdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { cpus, platform, arch, release, tmpdir, totalmem } from "node:os";
 import { dirname, join, resolve } from "node:path";
-import { createRequire } from "node:module";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 // `node --test packages/cineshot/test/` runs every file in the folder: this one is not a unit test.
 if (process.env.NODE_TEST_CONTEXT) { console.log("smoke.mjs films video; run it on its own: node packages/cineshot/test/smoke.mjs"); process.exit(0); }
 
-const { direct, length, launch, shoot, FFMPEG } = await import("../src/index.mjs");
+const { direct, length, launch, shoot, startBrowser, FFMPEG } = await import("../src/index.mjs");
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const CLI = resolve(HERE, "../src/cli.mjs");
@@ -146,11 +145,10 @@ if (!failures.length) {
   // 3. The render check.
   if (!argv.includes("--no-render-check")) {
     console.log("\nrender check");
-    const { chromium } = createRequire(resolve(HERE, "../src/shoot.mjs"))("playwright-core");
     const GL = ["--hide-scrollbars", "--autoplay-policy=no-user-gesture-required", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"];
     const film = direct(plan, "void", join(OUT, "demo.plan.json"));
     const sheets = {};
-    for (const [name, start] of [["as-launched", launch], ["gl-on-cpu", () => chromium.launch({ headless: true, channel: "chrome", args: GL }).catch(() => chromium.launch({ headless: true, args: GL }))]]) {
+    for (const [name, start] of [["as-launched", launch], ["gl-on-cpu", async () => (await startBrowser({ headless: true, args: GL })).browser]]) {
       const started = Date.now();
       let browser = null;
       try {

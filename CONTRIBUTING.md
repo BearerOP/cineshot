@@ -31,7 +31,7 @@ pnpm install
 pnpm cineshot doctor
 ```
 
-`pnpm cineshot <args>` runs the CLI from source. Chrome must be installed, or run `pnpm --filter cineshot exec playwright-core install chromium`.
+`pnpm cineshot <args>` runs the CLI from source. It needs Chrome or Edge, or run `pnpm cineshot install-browser`.
 
 ## Tests
 

@@ -19,14 +19,14 @@ const LD = jsonLd(
   { "@type": "WebSite", name: SITE_NAME, url: absolute("/"), description: DESCRIPTION },
   {
     "@type": "SoftwareApplication", name: SITE_NAME, url: absolute("/"), description: DESCRIPTION, image: absolute("/og.jpg"),
-    applicationCategory: "DeveloperApplication", operatingSystem: "macOS, Linux", softwareRequirements: "Node.js 20 or newer, Google Chrome",
+    applicationCategory: "DeveloperApplication", operatingSystem: "macOS, Linux", softwareRequirements: "Node.js 20 or newer, Google Chrome or Microsoft Edge",
     license: "https://opensource.org/license/mit", downloadUrl: "https://www.npmjs.com/package/cineshot", sameAs: [REPO_URL], offers: { "@type": "Offer", price: 0, priceCurrency: "USD" },
   },
 );
 
 const NUMERAL = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight"];
 const FACTS = [
-  ["Needs", "Node 20 or newer, and Google Chrome"],
+  ["Needs", "Node 20 or newer, and Chrome or Edge"],
   ["Uploads", "None. Every frame stays on your disk"],
   ["Drafts", "960 × 540, 30 fps. Five takes by default, or four if the page has no dark theme"],
   ["Final", "1920 × 1080, 60 fps, mp4"],

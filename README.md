@@ -23,7 +23,7 @@ pnpm cineshot https://your-site.com --stills      # contact sheets, in seconds
 pnpm cineshot https://your-site.com               # draft takes, then a page to choose on
 ```
 
-It needs Node 20 or newer and Google Chrome (or Playwright's Chromium). ffmpeg comes with it. It has been run on macOS and on Linux (a GitHub runner, where films are far slower: see the GitHub workflow page) with Node 22.
+It needs Node 20 or newer and Google Chrome or Microsoft Edge; with neither, it offers to download Chromium. ffmpeg comes with it. It has been run on macOS and on Linux (a GitHub runner, where films are far slower: see the GitHub workflow page) with Node 22.
 
 What happens:
 

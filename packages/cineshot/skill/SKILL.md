@@ -10,7 +10,7 @@ You are the director and the director of photography, not the motion designer. T
 The tool is the `cineshot` CLI. Everything renders on the user's machine. Nothing is uploaded.
 
 ```sh
-npx cineshot doctor        # Node, a browser (Chrome or Playwright's Chromium), ffmpeg
+npx cineshot doctor        # Node, a browser (Chrome, Edge or Chromium), ffmpeg
 ```
 
 If `npx cineshot` cannot be used (no network, or the user works from a clone), ask the user where their clone of the cineshot repository is, and run `node <clone>/packages/cineshot/src/cli.mjs` in place of `npx cineshot`. The arguments are the same.

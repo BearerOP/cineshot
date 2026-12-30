@@ -104,4 +104,4 @@ This variant is untested.
 
 Every input reaches the script as an environment variable, never as text pasted into the shell, and is passed on as one quoted argument with the URL after `--`. A URL or selector that contains quotes, backticks or `$(…)` stays a string. This was checked by running the script with such inputs against a stand-in for `npx`: each arrived as one argument and nothing ran.
 
-The actions are pinned to major versions (`actions/setup-node@v7`, `actions/upload-artifact@v7`). GitHub recommends pinning to a full commit SHA; change the two lines if your policy needs that. Pin the package too (`CINESHOT_PACKAGE: cineshot@0.1.0`) if you want the same film from the same inputs later.
+The actions are pinned to major versions (`actions/setup-node@v7`, `actions/upload-artifact@v7`). GitHub recommends pinning to a full commit SHA; change the two lines if your policy needs that. Pin the package too (`CINESHOT_PACKAGE: cineshot@0.2.0`) if you want the same film from the same inputs later.
