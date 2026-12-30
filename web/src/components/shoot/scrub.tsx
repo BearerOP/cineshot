@@ -2,7 +2,7 @@
 // The pinned figure. The section is about four screens tall; the figure sticks to the viewport
 // while it passes, and how far it has passed is the scene's p. With reduced motion nothing is
 // pinned: the five steps are five still figures.
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
 import { Accent } from "@/components/accent";
 import { SoundOff, SoundOn } from "@/components/icons";
 import { Morph } from "@/components/morph";
@@ -25,6 +25,12 @@ function Caption({ step }: { step: number }) {
     </div>
   );
 }
+
+/** Where the figure sticks, under the header, and how far it travels there. */
+const travel = (el: HTMLElement) => {
+  const pin = el.firstElementChild as HTMLElement;
+  return { stop: parseFloat(getComputedStyle(pin).top) || 0, span: el.offsetHeight - pin.offsetHeight };
+};
 
 /** Plays the last beat between two places. Backwards only the lamps are heard, going out. */
 function hear(from: number, to: number) {
@@ -51,9 +57,8 @@ export function Scrub() {
   const read = useCallback(() => {
     const el = section.current;
     if (!el || !figure.current) return;
-    const r = el.getBoundingClientRect();
-    const span = r.height - window.innerHeight;
-    const p = Math.max(opened.current, span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0);
+    const { stop, span } = travel(el);
+    const p = Math.max(opened.current, span > 0 ? Math.min(1, Math.max(0, (stop - el.getBoundingClientRect().top) / span)) : 0);
     if (p === last.current) return;
     const was = last.current;
     last.current = p;
@@ -97,9 +102,11 @@ export function Scrub() {
   const go = (i: number) => {
     const el = section.current;
     if (!el) return;
-    const top = el.getBoundingClientRect().top + window.scrollY;
-    window.scrollTo({ top: top + (el.offsetHeight - window.innerHeight) * STEPS[i].at });
+    const { stop, span } = travel(el);
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - stop + span * STEPS[i].at });
   };
+  // The terminal looks as if it could be typed in. The field above is where that is done.
+  const type = (e: MouseEvent) => { if ((e.target as Element).closest(".rs-term")) document.getElementById("site")?.focus(); };
 
   const told = (
     <ol className="sr-only">
@@ -129,7 +136,7 @@ export function Scrub() {
         <div className="wrap">
           <div ref={figure} className="rs-figure">
             <Caption step={step} />
-            <div role="img" aria-label={ALT}><ShootStage site={site} page={page} rig={rig} cue={cue} onReady={ready} /></div>
+            <div role="img" aria-label={ALT} onClick={type}><ShootStage site={site} page={page} rig={rig} cue={cue} onReady={ready} /></div>
             <ol className="rs-index" aria-label="Steps of a run">
               {STEPS.map((s, i) => (
                 <li key={s.title}><button type="button" className="slate" aria-current={i === step ? "step" : undefined} onClick={() => go(i)}><span>{s.title}</span></button></li>

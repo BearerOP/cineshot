@@ -29,7 +29,7 @@ export default function Gallery() {
           </nav>
           <Viewer items={items}>
             {all.map((c) => (
-              <section key={c.name} id={c.name} aria-labelledby={`${c.name}-title`} className="mt-16 border-t border-line pt-6 first-of-type:mt-10 sm:mt-24 sm:first-of-type:mt-12">
+              <section key={c.name} id={c.name} aria-labelledby={`${c.name}-title`} className="-mx-5 mt-16 border-t border-line px-5 pt-6 md:-mx-8 md:px-8 first-of-type:mt-10 sm:mt-24 sm:first-of-type:mt-12">
                 <ul className="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
                   <li className="flex flex-col justify-between gap-2 pb-2 sm:pb-9">
                     <h2 id={`${c.name}-title`} className="text-xl font-medium leading-[1.2] tracking-[-0.02em] sm:text-2xl"><Accent text={c.title} /></h2>

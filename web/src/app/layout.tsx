@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
+import { ToTop } from "@/components/to-top";
 import { DESCRIPTION, SITE_NAME, SITE_URL, TAGLINE } from "@/lib/site";
 import { GROUND, THEME_SCRIPT } from "@/lib/theme-script";
 import "./globals.css";
@@ -25,12 +26,13 @@ export default function Layout({ children }: { children: ReactNode }) {
     <html lang="en" className={`${geist.variable} ${geistMono.variable} ${serif.variable}`} suppressHydrationWarning>
       {/* Not in the viewport export: Next writes that again on every page, over the visitor's theme. */}
       <head><meta name="theme-color" content={GROUND.light} suppressHydrationWarning /></head>
-      <body className="min-h-dvh">
+      <body className="flex min-h-dvh flex-col">
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-ink focus:px-3 focus:py-2 focus:text-sm focus:text-ground">Skip to content</a>
         <Header />
-        <main id="main">{children}</main>
+        <main id="main" className="grow">{children}</main>
         <Footer />
+        <ToTop />
       </body>
     </html>
   );

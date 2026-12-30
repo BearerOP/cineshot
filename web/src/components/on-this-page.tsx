@@ -116,7 +116,7 @@ export function OnThisPage({ title, headings }: { title: string; headings: Headi
   }, [here]);
 
   return (
-    <nav ref={nav} aria-label="On this page" className="sticky top-8 -ml-3 hidden max-h-[calc(100dvh-4rem)] self-start overflow-y-auto pb-3 pl-3 [scrollbar-width:none] xl:block">
+    <nav ref={nav} aria-label="On this page" className="sticky top-[calc(var(--bar)+2rem)] -ml-3 hidden max-h-[calc(100dvh-var(--bar)-4rem)] self-start overflow-y-auto pb-3 pl-3 [scrollbar-width:none] xl:block">
       <p className="flex items-center gap-[10px] text-[13px] font-medium leading-5 text-ink"><Mark size={16} />{title}</p>
       <div className="toc mt-1.5 text-[13px] leading-[18px]">
         {tree && (

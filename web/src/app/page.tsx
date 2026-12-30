@@ -6,7 +6,7 @@ import { Film } from "@/components/film";
 import { Arrow } from "@/components/icons";
 import { Reel } from "@/components/reel";
 import { Scrub } from "@/components/shoot/scrub";
-import { ShootProvider, SiteCommand } from "@/components/shoot/shoot";
+import { ShootProvider } from "@/components/shoot/shoot";
 import { SiteField } from "@/components/shoot/site-field";
 import { Viewer } from "@/components/viewer";
 import { components, reel, styleFilms } from "@/lib/films";
@@ -123,13 +123,13 @@ export default function Home() {
       </section>
 
       <section aria-labelledby="yours" className="wrap mt-20 sm:mt-28">
-        <div className="border-t border-line grid grid-cols-1 gap-x-12 gap-y-8 pt-10 sm:pt-14 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-x-12 gap-y-8 lg:grid-cols-2">
           <div>
             <h2 id="yours" className={`max-w-[16ch] ${h2}`}><Accent text="The set is your machine. Your films stay on it." word="stay" /></h2>
             <p className={`mt-4 max-w-[46ch] ${copy}`}>
               The browser, the frames and the encoder all run locally, so CineShot can film localhost and pages behind your VPN. There is no account, and no server of ours in the filming.
             </p>
-            <SiteCommand className="mt-6 w-fit" />
+            <div className="mt-6 max-w-[27rem]"><SiteField again /></div>
             <p className="mt-2 flex flex-wrap gap-x-6 text-sm">
               <Link href="/docs/quick-start/" className="link inline-flex min-h-11 items-center">Quick start</Link>
               <Link href="/docs/github-workflow/" className="link inline-flex min-h-11 items-center">Set up the GitHub workflow</Link>

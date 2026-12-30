@@ -7,7 +7,7 @@ export function DocsNav({ pages }: { pages: { slug: string; title: string }[] })
   const path = (usePathname() ?? "").replace(/\/$/, "");
   const first = pages[0]?.slug;
   return (
-    <nav aria-label="Docs" className="max-lg:-mx-5 max-lg:overflow-x-auto max-lg:border-b max-lg:border-line max-lg:px-5 max-lg:[scrollbar-width:none] lg:sticky lg:top-8 lg:self-start">
+    <nav aria-label="Docs" className="max-lg:-mx-5 max-lg:overflow-x-auto max-lg:border-b max-lg:border-line max-lg:px-5 max-lg:[scrollbar-width:none] lg:sticky lg:top-[calc(var(--bar)+2rem)] lg:self-start">
       <p className="slate mb-3 text-faint max-lg:hidden">Docs</p>
       <ul className="flex gap-1 lg:-ml-3 lg:flex-col lg:gap-0.5">
         {pages.map((p) => {

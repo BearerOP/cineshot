@@ -17,7 +17,7 @@
   --font-serif: var(--font-instrument), Georgia, serif;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
-:root { color-scheme: light; --toc-glow: #ff9d1c; --frame-edge: rgb(0 0 0 / 0.1); }
+:root { --bar: calc(4rem + 1px); /* the header, which stays at the top of the window */ color-scheme: light; --toc-glow: #ff9d1c; --frame-edge: rgb(0 0 0 / 0.1); }
 :root[data-theme="dark"] {
   color-scheme: dark;
   --color-ground: #0a0a0b;
@@ -35,7 +35,7 @@
 /* While the theme changes, every colour changes at once. Only the button's own icon is left to move. */
 :root[data-switching] :not(.morph > span), :root[data-switching] ::before, :root[data-switching] ::after { transition: none !important; }
 
-html { background: var(--color-ground); color: var(--color-ink); scrollbar-gutter: stable; }
+html { scroll-padding-top: var(--bar); background: var(--color-ground); color: var(--color-ink); scrollbar-gutter: stable; }
 html:has(dialog[open]) { overflow: hidden; }
 body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 ::selection { background: var(--color-line-strong); }
@@ -47,6 +47,15 @@ button { cursor: pointer; }
 @layer components {
   .wrap { width: 100%; max-width: 72rem; margin-inline: auto; padding-inline: 1.25rem; }
   @media (min-width: 768px) { .wrap { padding-inline: 2rem; } }
+}
+
+/* The layout's own lines: one down each side of the column, the length of the page. The header's and the footer's
+   cross them. Over the page, not under it: the scene's step list has a patch of ground behind it that would rub one out,
+   and so would the header's.
+   Only where there is page outside the column to divide it from. */
+@media (min-width: 76rem) {
+  body { position: relative; }
+  body::before { content: ""; position: absolute; inset: 0; z-index: 21; width: 72rem; margin-inline: auto; border-inline: 1px solid var(--color-line); pointer-events: none; }
 }
 
 /* Small labels: take names, counts, the slate under a film. */
@@ -70,6 +79,16 @@ button { cursor: pointer; }
 .ctl { display: inline-flex; white-space: nowrap; align-items: center; gap: 0.5rem; height: 2.25rem; padding-inline: 0.75rem; border-radius: 6px; box-shadow: inset 0 0 0 1px var(--color-line); color: var(--color-quiet); transition: color 150ms ease, box-shadow 150ms ease, transform 140ms var(--ease-out); }
 .ctl:active { transform: scale(0.97); }
 @media (hover: hover) { .ctl:hover { color: var(--color-ink); box-shadow: inset 0 0 0 1px var(--color-line-strong); } }
+
+/* Back to the top: there once a screen has gone by. On a narrow window it waits until the pinned scene has
+   passed, whose own steps and sound button stand where it would. */
+.to-top { position: fixed; z-index: 22; right: 1rem; bottom: 1rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 10px; background: var(--color-raise); box-shadow: var(--shadow-field); color: var(--color-quiet); opacity: 0; visibility: hidden; translate: 0 8px; transition: opacity 150ms ease-out, translate 150ms ease-out, scale 150ms ease-out, color 150ms ease, visibility 0s 150ms; }
+.to-top[data-shown] { opacity: 1; visibility: visible; translate: 0 0; transition-duration: 200ms, 200ms, 150ms, 150ms, 0s; transition-delay: 0s; }
+.to-top:active { scale: 0.96; }
+@media (hover: hover) { .to-top:hover { color: var(--color-ink); } }
+@media (min-width: 76rem) { .to-top { right: 1.25rem; bottom: 1.25rem; width: 2.25rem; height: 2.25rem; } }
+@media (max-width: 75.99rem) { .to-top[data-scene] { opacity: 0; visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { .to-top { translate: 0 0; } .to-top:active { scale: 1; } }
 
 /* The large view. The film flies to it from its place on the page (viewer.tsx) and the page fades behind it. */
 dialog.viewer { margin: auto; padding: 0; border: 0; background: transparent; color: inherit; width: min(100vw - 1.5rem, 82rem, (100dvh - 9rem) * 16 / 9); max-width: none; max-height: none; overflow: visible; outline: none; }

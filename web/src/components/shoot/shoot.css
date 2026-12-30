@@ -12,17 +12,19 @@
 .site-field__copy { flex: none; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 9px; color: var(--color-quiet); transition: color 150ms ease, background-color 150ms ease, scale 150ms ease-out; }
 .site-field__copy:active { scale: 0.96; }
 @media (hover: hover) { .site-field__copy:hover { color: var(--color-ink); background: var(--color-tint); } }
-.site-field__says { margin-top: 0.75rem; padding-left: 1.125rem; min-height: 1.25rem; font-size: 0.8125rem; line-height: 1.25rem; color: var(--color-quiet); text-wrap: pretty; }
+.site-field__says { cursor: text; margin-top: 0.75rem; padding-left: 1.125rem; min-height: 1.25rem; font-size: 0.8125rem; line-height: 1.25rem; color: var(--color-quiet); text-wrap: pretty; }
+/* The scene's terminal types what the field holds, so a press on it goes to the field. */
+.rs-pin .rs-term { cursor: text; }
 /* 16px, or iOS zooms the page when the field is pressed. */
 @media (max-width: 639.98px) { .site-field__box { font-size: 1rem; } .site-field__sigil { margin-right: 0.5rem; } .site-field__copy { width: 2.75rem; height: 2.75rem; } .rs-reel .ctl { height: 44px; } }
 
 @media (max-width: 379.98px) { .site-field__sigil { display: none; } }
 
 /* ---- The pinned scene ---- */
-.rs-scrub { position: relative; height: 440vh; height: 440lvh; margin-top: -1.5rem; }
-.rs-pin { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; align-items: center; }
+.rs-scrub { position: relative; height: 440vh; height: 440lvh; }
+.rs-pin { position: sticky; top: var(--bar); height: calc(100vh - var(--bar)); height: calc(100svh - var(--bar)); display: flex; align-items: center; }
 .rs-figure { position: relative; width: 100%; margin-inline: auto; }
-.rs-pin .rs-figure { max-width: calc((100vh - 4rem) * 1088 / 600); max-width: calc((100svh - 4rem) * 1088 / 600); }
+.rs-pin .rs-figure { max-width: calc((100vh - var(--bar) - 2rem) * 1088 / 600); max-width: calc((100svh - var(--bar) - 2rem) * 1088 / 600); }
 
 .rs-cap { position: absolute; z-index: 1; top: 0.75rem; right: 0; width: 18.5rem; }
 .rs-cap__n { color: var(--color-faint); font-variant-numeric: tabular-nums; }
@@ -50,7 +52,7 @@
 @media (max-width: 1099.98px) {
   .rs-scrub { margin-top: 1rem; }
   .rs-pin { align-items: flex-start; padding-top: 0.75rem; }
-  .rs-pin .rs-figure { max-width: calc((100vh - 13rem) * 1088 / 600); max-width: calc((100svh - 13rem) * 1088 / 600); }
+  .rs-pin .rs-figure { max-width: calc((100vh - var(--bar) - 12rem) * 1088 / 600); max-width: calc((100svh - var(--bar) - 12rem) * 1088 / 600); }
   .rs-cap { position: static; width: auto; min-height: 7.25rem; padding-bottom: 0.5rem; }
   .rs-cap__title { margin-top: 0.25rem; }
   .rs-cap__body { margin-top: 0.25rem; line-height: 1.5; }
@@ -62,8 +64,10 @@
   .rs-index button[aria-current="step"]::before { opacity: 1; }
   .rs-index button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
-@media (min-width: 784px) and (max-width: 1099.98px) { .rs-pin { align-items: center; } .rs-scrub { margin-top: -4rem; } }
-@media (max-width: 783.98px) { .rs-stage { aspect-ratio: 358 / 440 !important; } .rs-pin .rs-figure { max-width: calc((100vh - 13rem) * 358 / 440); max-width: calc((100svh - 13rem) * 358 / 440); } }
+@media (min-width: 784px) and (max-width: 1099.98px) { .rs-pin { align-items: center; } }
+/* A tall window leaves room above the centred figure. */
+@media (min-width: 784px) and (max-width: 1099.98px) and (min-height: 900px) { .rs-scrub { margin-top: -4rem; } }
+@media (max-width: 783.98px) { .rs-stage { aspect-ratio: 358 / 440 !important; } .rs-pin .rs-figure { max-width: calc((100vh - var(--bar) - 12rem) * 358 / 440); max-width: calc((100svh - var(--bar) - 12rem) * 358 / 440); } }
 
 /* Reduced motion: no pin. Five still figures, one under another. */
 .rs-stills { display: grid; gap: 3.5rem; margin-top: 3rem; }

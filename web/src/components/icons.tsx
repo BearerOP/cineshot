@@ -19,4 +19,5 @@ export const Moon = () => (<svg {...base}><path d="M13.5 9.6A5.75 5.75 0 0 1 6.4
 export const Left = () => (<svg {...base}><path d="M10 3 5 8l5 5" /></svg>);
 export const Right = () => (<svg {...base}><path d="m6 3 5 5-5 5" /></svg>);
 export const Close = () => (<svg {...base}><path d="m3.5 3.5 9 9M12.5 3.5l-9 9" /></svg>);
+export const Up = () => (<svg {...base}><path d="M8 13V3M4 7l4-4 4 4" /></svg>);
 export const Arrow = () => (<svg {...base}><path d="M3 8h10M9 4l4 4-4 4" /></svg>);

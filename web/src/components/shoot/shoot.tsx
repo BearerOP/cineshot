@@ -2,9 +2,8 @@
 // What the home page knows about the visitor's own site: the address they typed, and what its page
 // says about itself. The field writes it; the scene, and every command on the page, read it.
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { CopyCommand } from "@/components/copy-command";
 import { BASE_PATH } from "@/lib/site";
-import { EXAMPLE, commandFor, loaded, parseSite, type Preview, type Site } from "./site";
+import { EXAMPLE, loaded, parseSite, type Preview, type Site } from "./site";
 
 export type State = "idle" | "reading" | "ready" | "local" | "failed" | "invalid";
 type Shoot = {
@@ -81,9 +80,4 @@ export function ShootProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo(() => ({ text, setText, submit, clear, site, page, state, problem }), [text, setText, submit, clear, site, page, state, problem]);
   return <Context.Provider value={value}>{children}</Context.Provider>;
-}
-
-/** The command for the site in the field. */
-export function SiteCommand({ className }: { className?: string }) {
-  return <CopyCommand command={commandFor(useShoot().site)} className={className} />;
 }
